@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0a08">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ALK Hospitality · Client area</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=3">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+.intro{padding-block:44px 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.intro h1{font-size:clamp(40px,4.8vw,62px);font-weight:300}
+.intro p{color:var(--muted);margin:12px 0 0;max-width:48ch}
+.auth{max-width:520px;margin:0 0 96px;border:1px solid var(--line);background:var(--panel);padding:30px}
+.auth h2{font-size:34px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{flex:1;min-height:46px;border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet)}
+.tabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--steel);text-decoration:underline;cursor:pointer;font-size:14px;min-height:40px}
+.okmsg{color:var(--red-ink);font-size:14px;margin:14px 0 0}
+.okmsg:empty{display:none}
+.dash{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding-bottom:96px;align-items:start}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist button{display:block;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:start;color:var(--muted)}
+.plist button:hover,.plist button[aria-current=true]{color:var(--ink);background:linear-gradient(90deg,rgba(201,169,110,.07),transparent)}
+.plist b{display:block;font:400 22px/1.2 var(--display);color:var(--ink)}
+.plist small{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.pending{color:var(--steel)}.badge.done{color:var(--red)}.badge.progress,.badge.visit{color:var(--gold)}.badge.cancelled{color:var(--quiet)}
+.detail{border:1px solid var(--line);background:var(--panel)}
+.stage3d{position:relative;height:min(52vh,480px);border-bottom:1px solid var(--line);direction:ltr}
+.stage3d canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.views{position:absolute;top:14px;inset-inline-start:14px;display:flex;border:1px solid var(--line2);background:rgba(12,10,8,.8)}
+.views button{min-height:38px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet)}
+.views button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.dbody{padding:26px}
+.dbody h2{font-size:38px}
+.timeline{display:flex;list-style:none;margin:22px 0 0;padding:0;border:1px solid var(--line)}
+.timeline li{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--quiet);border-inline-end:1px solid var(--line)}
+.timeline li:last-child{border:0}
+.timeline li.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.timeline li.past{color:var(--muted)}
+.recap{list-style:none;margin:20px 0 0;padding:0}
+.recap li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recap li span:first-child{color:var(--quiet)}
+.recap li span:last-child{text-align:end}
+.chef{margin:22px 0 0;padding:18px 20px;border-inline-start:2px solid var(--red);background:rgba(201,169,110,.06)}
+.chef p:first-child{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.chef p:last-child{margin:8px 0 0;font:300 20px/1.5 var(--display);color:var(--ink);white-space:pre-line}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}.stage3d{height:42vh}}
+@media(max-width:600px){.auth,.dbody{padding:18px}.timeline li{font-size:10px;padding:8px 4px;letter-spacing:.04em}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="ALK Hospitality &amp; Development">
+      <svg viewBox="0 0 236 60" aria-hidden="true"><mask id="toqueCut"><rect x="10" y="0" width="28" height="34" fill="#fff"/><g fill="#000"><rect x="18" y="8.5" width="1.5" height="9.5" rx=".75"/><rect x="21.8" y="8" width="1.5" height="10.5" rx=".75"/><rect x="25.6" y="8" width="1.5" height="10.5" rx=".75"/><rect x="29.4" y="8.5" width="1.5" height="9.5" rx=".75"/></g></mask><g class="toque" fill="#c9a96e"><path mask="url(#toqueCut)" d="M14 24V7.6c0-2 1.4-3.3 3.3-3.4 4.5-.5 9-.5 13.4 0 1.9.1 3.3 1.4 3.3 3.4V24Z"/><rect x="14" y="26" width="20" height="4.2"/></g><g fill="#f2ebdf"><g class="kl"><g transform="translate(1 30) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g><g class="kr"><g transform="translate(47 30) scale(-1 1) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g></g><g class="wm"><text x="60" y="33" fill="#f2ebdf" font-family="Cormorant Garamond,Georgia,serif" font-size="34" font-weight="600" letter-spacing="6">ALK</text><text x="61.5" y="47.5" fill="#c9a96e" font-family="Jost,Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="500" letter-spacing="2.2">HOSPITALITY &amp; DEVELOPMENT</text></g></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main"><a href="index.html" data-t="navHome">Home</a><a href="map.html" data-t="navMap">Our map</a><a href="espace.html" aria-current="page" data-t="navClient">Client area</a></nav>
+      <div class="langs" id="langs" role="group" aria-label="Language / Langue / اللغة"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button><button type="button" data-l="ar" lang="ar" aria-pressed="false">عربي</button></div>
+      <a class="btn" href="projet.html" data-t="cta">Open your file</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="title" data-t="acH1">Your client area</h1><p id="lead" data-t="acLead"></p></div>
+    <div class="row" id="topActs" hidden><a class="btn" href="projet.html" data-t="newProject">Compose a new project</a><button class="btn ghost" type="button" id="logout" data-t="logout">Sign out</button></div>
+  </div>
+
+  <p class="note" id="loading" data-t="loading" style="padding-bottom:96px"></p>
+
+  <!-- sign in / create an account / forgotten password / new password -->
+  <form class="auth" id="auth" hidden novalidate>
+    <div class="tabs" id="tabs" role="group"><button type="button" data-m="in" aria-pressed="true" data-t="login">Sign in</button><button type="button" data-m="up" aria-pressed="false" data-t="signup">Create my account</button></div>
+    <label class="field" id="nameWrap" hidden><span data-t="fPerson"></span><input id="a-name" autocomplete="name"><em class="err" id="e-name"></em></label>
+    <label class="field" id="emailWrap"><span data-t="fEmail"></span><input id="a-email" type="email" autocomplete="email"><em class="err" id="e-email"></em></label>
+    <label class="field" id="passWrap"><span id="passLabel" data-t="fPassword"></span><input id="a-pass" type="password" autocomplete="current-password"><em class="err" id="e-pass"></em></label>
+    <div class="row"><button class="btn" type="submit" id="authBtn"></button><button class="linkbtn" type="button" id="forgot" data-t="forgot"></button></div>
+    <p class="okmsg" id="authMsg" role="status"></p>
+  </form>
+
+  <p class="note" id="demo" data-t="acDemo" hidden style="margin:0 0 22px;color:var(--red-ink)"></p>
+
+  <div class="dash" id="dash" hidden>
+    <section><h2 style="font-size:30px;margin-bottom:16px" data-t="myProjects"></h2><ul class="plist" id="plist"></ul><p class="note" id="none" data-t="noProjects" hidden></p></section>
+    <section class="detail" id="detail" hidden>
+      <div class="stage3d" id="stage3d"><p class="nogl" id="noGl" data-t="noGl" hidden></p><div class="views" id="views"><button type="button" data-v="3d" aria-pressed="true" data-t="view3d"></button><button type="button" data-v="plan" aria-pressed="false" data-t="viewPlan"></button></div></div>
+      <div class="dbody" id="dbody"></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span data-t="foot"></span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
+
+<script src="site.js?v=3"></script>
+<script src="cfg-text.js?v=3"></script>
+<script src="plan.js?v=3"></script>
+<script type="module">
+await CONTENT;
+const FLOW = ["pending", "paid", "visit", "progress", "done"];
+let client = null, session = null, projects = [], cur = 0, viewer = null, mode = "in", recovering = false;
+
+async function getViewer(){
+  if (viewer !== null) return viewer;
+  try { const m = await import("./alk3d.js?v=3"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
+  return viewer;
+}
+document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
+
+/* ---------- sign in ---------- */
+function setMode(m){
+  mode = m; const d = t();
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+  $("tabs").hidden = m === "reset" || m === "new";
+  $("nameWrap").hidden = m !== "up"; $("emailWrap").hidden = m === "new"; $("passWrap").hidden = m === "reset";
+  $("forgot").hidden = m !== "in";
+  $("passLabel").textContent = m === "new" ? d.newPass : d.fPassword;
+  $("a-pass").autocomplete = m === "in" ? "current-password" : "new-password";
+  $("authBtn").textContent = {in:d.login, up:d.signup, reset:d.forgot.replace(/\s*\?$/, ""), new:d.savePass}[m];
+  ["name", "email", "pass"].forEach(k => $("e-" + k).textContent = "");
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { $("authMsg").textContent = ""; setMode(b.dataset.m); });
+$("forgot").onclick = () => { $("authMsg").textContent = ""; setMode("reset"); $("a-email").focus(); };
+$("auth").addEventListener("submit", async e => {
+  e.preventDefault(); const d = t(), email = $("a-email").value.trim(), password = $("a-pass").value, name = $("a-name").value.trim();
+  let bad = false; const err = (k, m) => { $("e-" + k).textContent = m; if (!bad) $("a-" + k).focus(); bad = true; };
+  ["name", "email", "pass"].forEach(k => $("e-" + k).textContent = "");
+  if (mode === "up" && name.length < 2) err("name", d.eReq);
+  if (mode !== "new" && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) err("email", d.eEmail);
+  if (mode !== "reset" && password.length < (mode === "in" ? 1 : 8)) err("pass", mode === "in" ? d.eReq : d.ePassword);
+  if (bad) return;
+  const btn = $("authBtn"), lab = btn.textContent; btn.disabled = true; btn.textContent = d.sending; $("authMsg").textContent = "";
+  try {
+    if (mode === "in") { const r = await client.auth.signInWithPassword({email, password}); if (r.error) return err("pass", d.eAuth); }
+    else if (mode === "up") {
+      const r = await client.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:location.href.split("#")[0]}});
+      if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", r.error.message);
+      if (!r.data.session) $("authMsg").textContent = d.eConfirm;
+    } else if (mode === "reset") { await client.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); $("authMsg").textContent = d.resetSent; }
+    else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", r.error.message); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
+  } catch (x) { $("authMsg").textContent = d.eSend; }
+  finally { btn.disabled = false; btn.textContent = lab; }
+});
+$("logout").onclick = async () => { if (client) await client.auth.signOut(); session = null; projects = []; show(); };
+
+/* ---------- projects ---------- */
+async function load(){
+  if (!client || !session) { projects = localProjects().map(p => ({...p, local:true})).reverse(); return; }
+  /* projects composed before signing in are added to the account now */
+  const mine = localProjects(), email = session.user.email.toLowerCase(), keep = [];
+  for (const p of mine) {
+    if (String(p.email || "").toLowerCase() !== email) { keep.push(p); continue; }
+    const {error} = await client.from("projects").insert({ref:p.ref, venue:p.venue, country:p.country, city:p.cityName, person:p.person, phone:p.phone, email, config:PLAN.clean(p.cfg), total:p.total, visit_date:p.date || null, visit_slot:p.slot || null});
+    if (error && !/duplicate/i.test(error.message)) keep.push(p);
+  }
+  saveLocal(keep);
+  const {data, error} = await client.from("projects").select("*").order("created_at", {ascending:false});
+  projects = error ? [] : data.map(r => ({ref:r.ref, venue:r.venue, country:r.country, cityName:r.city, person:r.person, phone:r.phone, email:r.email, cfg:PLAN.clean(r.config), total:+r.total, status:r.status, note:r.chef_note, date:r.visit_date, slot:r.visit_slot, created:r.created_at}));
+}
+const fmtDate = s => { try { return new Intl.DateTimeFormat(LANG === "ar" ? "ar-EG" : LANG, {dateStyle:"long"}).format(new Date(s)); } catch (e) { return s; } };
+function renderList(){
+  const d = t();
+  $("plist").innerHTML = projects.map((p, i) => `<li><button type="button" data-i="${i}" aria-current="${i === cur}"><b>${esc(p.venue)}</b><small><span class="badge ${esc(p.status || "pending")}">${esc(d.status[p.status] || d.status.pending)}</span></small><small>${esc(d.typeNames[p.cfg.type])} · ${esc(p.ref)}</small></button></li>`).join("");
+  $("plist").querySelectorAll("button").forEach(b => b.onclick = () => { cur = +b.dataset.i; renderList(); renderDetail(); });
+  $("none").hidden = projects.length > 0; $("detail").hidden = !projects.length;
+}
+async function renderDetail(){
+  const p = projects[cur]; if (!p) return;
+  const d = t(), c = p.cfg, L = PLAN.layout(c), st = p.status || "pending", k = FLOW.indexOf(st);
+  const v = await getViewer(); if (v) v.update(L);
+  const rows = [[d.c1, d.typeNames[c.type]], [d.qSpace, d.recapSpace(c.length, c.width, L.area) + (c.terrace ? ` + ${d.fTerrace.toLowerCase()} ${L.terraceArea} m²` : "")],
+    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], [d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed],
+    [d.c3, c.services.map(s => d.services[s][0]).join(", ") || "—"], [d.total, money(p.total)], ...(p.date ? [[d.c6, d.at(p.date, p.slot)]] : [])];
+  const link = st === "pending" ? payLink(p.total) : "";
+  $("dbody").innerHTML = `<span class="badge ${esc(st)}">${esc(d.status[st] || "")}</span>
+    <h2 style="margin-top:10px">${esc(p.venue)}</h2>
+    <p class="note" style="margin:6px 0 0">${esc(p.ref)}${p.created ? " · " + esc(d.createdOn(fmtDate(p.created))) : ""}${p.local ? " · " + esc(d.acLocal) : ""}</p>
+    ${st === "cancelled" ? "" : `<ol class="timeline">${FLOW.map((s, i) => `<li class="${i === k ? "on" : i < k ? "past" : ""}">${esc(d.status[s])}</li>`).join("")}</ol>`}
+    ${p.note ? `<div class="chef"><p>${esc(d.chefNote)}</p><p>${esc(p.note)}</p></div>` : ""}
+    <ul class="recap">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
+    ${link ? `<div class="row"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${esc(d.payNow)}</a><span class="note">${esc(d.payMethods)}</span></div>` : ""}`;
+}
+
+async function show(){
+  const d = t();
+  $("loading").hidden = true;
+  const accounts = !!client, inside = !accounts || (session && !recovering);
+  $("demo").hidden = accounts;
+  $("auth").hidden = inside;
+  $("dash").hidden = !inside; $("topActs").hidden = !inside; $("logout").hidden = !session;
+  if (!inside) { setMode(recovering ? "new" : mode === "new" ? "in" : mode); $("title").textContent = d.acH1; return; }
+  const name = session && session.user.user_metadata && session.user.user_metadata.name;
+  $("title").textContent = name ? d.hello(name) : d.acH1;
+  await load(); if (cur >= projects.length) cur = 0;
+  renderList(); renderDetail();
+}
+function render(){ setMode(mode); if (!$("dash").hidden) { const p = session && session.user.user_metadata && session.user.user_metadata.name; $("title").textContent = p ? t().hello(p) : t().acH1; renderList(); renderDetail(); } }
+initLang(render);
+try { client = await sb(); } catch (e) { client = null; }
+if (client) {
+  session = (await client.auth.getSession()).data.session;
+  client.auth.onAuthStateChange((ev, s) => {
+    const was = session && session.user.id; session = s;
+    if (ev === "PASSWORD_RECOVERY") { recovering = true; show(); }
+    else if ((s && s.user.id) !== was) show();
+  });
+}
+show();
+</script>
+</body>
+</html>
