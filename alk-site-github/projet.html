@@ -361,7 +361,7 @@ $("s4").addEventListener("submit", async e => {
         : await client.auth.signUp({email, password, options:{data:{name:v("person")}, emailRedirectTo:new URL("espace.html", location.href).href}});
       if (r.error) {
         if (/registered|exists/i.test(r.error.message)) { loginMode = true; renderAcct(); $("e-email").textContent = d.eExists; $("j-pass").focus(); }
-        else $("e-pass").textContent = loginMode ? d.eAuth : r.error.message;
+        else $("e-pass").textContent = loginMode ? d.eAuth : d.eSend;
         return;
       }
       session = r.data.session;
