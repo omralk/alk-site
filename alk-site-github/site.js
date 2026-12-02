@@ -4,6 +4,10 @@
    The join flow stays in demo mode until BOTH the form endpoint and the Revolut payment link are set. */
 const SETTINGS = {
   FORM_ENDPOINT: "", REVOLUT_PAYMENT_LINK: "", CALENDAR_LINK: "",
+  /* client accounts (Supabase): project address and public "anon" key. Empty = no accounts, projects stay in the browser */
+  SUPABASE_URL: "", SUPABASE_KEY: "",
+  /* price of a file = base price of the project type + each service chosen, in US dollars */
+  PRICES: {types:{restaurant:1000, cafe:1000, hotel:1000, lounge:1000, cloud:1000, catering:1000}, services:{concept:0, menu:0, kitchen:0, experience:0, team:0, opening:0}},
   INSTAGRAM: "https://www.instagram.com/mohammad_elkhaldy/",
   INSTAGRAM_HOUSE: "https://www.instagram.com/elkhaldy_hospitality/"
 };
@@ -27,6 +31,11 @@ const CONTENT = Promise.allSettled([getJSON("content/settings.json"), getJSON("c
     SETTINGS.FORM_ENDPOINT = safeUrl(st.value.form_endpoint);
     SETTINGS.REVOLUT_PAYMENT_LINK = safeUrl(st.value.revolut_payment_link);
     SETTINGS.CALENDAR_LINK = safeUrl(st.value.calendar_link);
+    SETTINGS.SUPABASE_URL = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(String(st.value.supabase_url || "").trim()) ? String(st.value.supabase_url).trim().replace(/\/$/, "") : "";
+    SETTINGS.SUPABASE_KEY = /^[\w.-]{20,}$/.test(String(st.value.supabase_anon_key || "").trim()) ? String(st.value.supabase_anon_key).trim() : "";
+    const n = v => v === "" || v == null || isNaN(+v) || +v < 0 ? null : +v;
+    for (const k in SETTINGS.PRICES.types) { const v = n(st.value["price_" + k]); if (v !== null) SETTINGS.PRICES.types[k] = v; }
+    for (const k in SETTINGS.PRICES.services) { const v = n(st.value["extra_" + k]); if (v !== null) SETTINGS.PRICES.services[k] = v; }
   }
   if (pl.status === "fulfilled" && Array.isArray(pl.value)) PLACES = pl.value.filter(p => p && p.name).map(normPlace);
   if (ga.status === "fulfilled" && Array.isArray(ga.value)) GALLERY = ga.value.filter(g => g && g.image).map(g => ({...g, image:asset(g.image)}));
@@ -270,7 +279,7 @@ function initMenu(){
   btn.addEventListener("click", () => set(!head.classList.contains("open")));
   $("menu").addEventListener("click", e => { if (e.target.closest("a")) set(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && head.classList.contains("open")) { set(false); btn.focus(); } });
-  matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) set(false); });
+  matchMedia("(min-width: 1081px)").addEventListener("change", e => { if (e.matches) set(false); });
   document.querySelectorAll("#langs button").forEach(b => b.addEventListener("click", label));
   label();
 }
