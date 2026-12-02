@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center;padding-block:40px 64px;min-height:calc(100vh - 72px)}
 .hero h1{font-size:clamp(44px,5vw,76px);font-weight:300;line-height:1}
@@ -120,9 +120,9 @@
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
     <div class="menu" id="menu">
-      <nav aria-label="Main"><a href="index.html" aria-current="page" data-t="navHome">Home</a><a href="map.html" data-t="navMap">Our map</a></nav>
+      <nav aria-label="Main"><a href="index.html" aria-current="page" data-t="navHome">Home</a><a href="map.html" data-t="navMap">Our map</a><a href="espace.html" data-t="navClient">Client area</a></nav>
       <div class="langs" id="langs" role="group" aria-label="Language / Langue / اللغة"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button><button type="button" data-l="ar" lang="ar" aria-pressed="false">عربي</button></div>
-      <a class="btn" href="map.html#join" data-t="cta">Add your restaurant</a>
+      <a class="btn" href="projet.html" data-t="cta">Add your restaurant</a>
     </div>
   </div>
 </header>
@@ -133,7 +133,7 @@
       <p class="kicker" data-t="kicker">Chef Mohammad Elkhaldy</p>
       <h1 id="h1" data-t="h1">Thirty years in kitchens. Now we work in yours.</h1>
       <p data-t="lead">ALK Hospitality &amp; Development is the consulting house of chef Mohammad Elkhaldy.</p>
-      <div class="acts"><a class="btn" href="map.html#join" data-t="cta">Add your restaurant</a><a class="btn ghost" href="#story" data-t="readStory">Read our story</a></div>
+      <div class="acts"><a class="btn" href="projet.html" data-t="cta">Add your restaurant</a><a class="btn ghost" href="#story" data-t="readStory">Read our story</a></div>
     </div>
     <figure class="table" style="margin:0">
       <svg id="draw" viewBox="0 0 600 600" role="img" aria-labelledby="drawcap">
@@ -219,13 +219,14 @@
     <h2 id="h-join" data-t="joinTitle">Working with us</h2>
     <p style="color:var(--muted);max-width:52ch;margin:14px 0 0" data-t="joinBody"></p>
     <ol class="status" id="steps"></ol>
-    <div class="join-cta"><a class="btn" href="map.html#join" data-t="cta">Add your restaurant</a><a class="btn ghost" href="map.html" data-t="seeMap">See the map</a></div>
+    <div class="join-cta"><a class="btn" href="projet.html" data-t="cta">Add your restaurant</a><a class="btn ghost" href="map.html" data-t="seeMap">See the map</a></div>
   </section>
 </main>
 
 <footer><div class="wrap"><span data-t="foot"></span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
 
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
+<script src="cfg-text.js?v=3"></script>
 <script>
 {
 // seeded scatter for zaatar specks, chickpeas and koshari
