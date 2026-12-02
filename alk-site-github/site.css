@@ -154,7 +154,7 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--red)
 /* ---------- header on phones: logo + "Menu", the rest opens full screen ---------- */
 .menu-btn{display:none}
 .menu{display:contents}
-@media(max-width:760px){
+@media(max-width:1080px){
   .bar{height:72px;gap:0}
   .logo{position:relative;z-index:62}
   .logo svg{width:150px}
@@ -184,4 +184,4 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--red)
   .menu .langs button+button{border-inline-start:0}
   html.menu-lock{overflow:hidden}
 }
-@media(max-width:760px) and (prefers-reduced-motion:reduce){.menu,.menu nav a,.menu .btn{transition:none!important}}
+@media(max-width:1080px) and (prefers-reduced-motion:reduce){.menu,.menu nav a,.menu .btn{transition:none!important}}
