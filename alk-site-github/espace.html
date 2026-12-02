@@ -147,10 +147,10 @@ $("auth").addEventListener("submit", async e => {
     if (mode === "in") { const r = await client.auth.signInWithPassword({email, password}); if (r.error) return err("pass", d.eAuth); }
     else if (mode === "up") {
       const r = await client.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:location.href.split("#")[0]}});
-      if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", r.error.message);
+      if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", d.eSend);
       if (!r.data.session) $("authMsg").textContent = d.eConfirm;
     } else if (mode === "reset") { await client.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); $("authMsg").textContent = d.resetSent; }
-    else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", r.error.message); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
+    else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", d.eSend); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
   } catch (x) { $("authMsg").textContent = d.eSend; }
   finally { btn.disabled = false; btn.textContent = lab; }
 });
