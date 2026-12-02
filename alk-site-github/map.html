@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 <style>
 .intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-block:40px 24px}
 .intro h1{font-size:clamp(38px,4.4vw,58px);max-width:16ch}
@@ -111,9 +111,9 @@
     </a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
     <div class="menu" id="menu">
-      <nav aria-label="Main"><a href="index.html" data-t="navHome">Home</a><a href="map.html" aria-current="page" data-t="navMap">Our map</a></nav>
+      <nav aria-label="Main"><a href="index.html" data-t="navHome">Home</a><a href="map.html" aria-current="page" data-t="navMap">Our map</a><a href="espace.html" data-t="navClient">Client area</a></nav>
       <div class="langs" id="langs" role="group" aria-label="Language / Langue / اللغة"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button><button type="button" data-l="ar" lang="ar" aria-pressed="false">عربي</button></div>
-      <a class="btn" href="#join" data-t="cta">Add your restaurant</a>
+      <a class="btn" href="projet.html" data-t="cta">Add your restaurant</a>
     </div>
   </div>
 </header>
@@ -144,56 +144,10 @@
     </aside>
   </section>
 
-  <section class="band join" id="join" aria-labelledby="h-join" style="margin-top:64px">
-    <div>
-      <h2 id="h-join" data-t="addTitle">Add your restaurant</h2>
-      <p data-t="addLead"></p>
-    </div>
-    <div>
-      <ol class="steps" id="stepper"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
-
-      <form class="pane" id="p1" novalidate>
-        <div class="grid2">
-          <label class="field"><span data-t="fName"></span><input id="j-name" autocomplete="organization"><em class="err" id="e-name"></em></label>
-          <label class="field"><span data-t="fCountry"></span><select id="j-country" autocomplete="country"></select></label>
-          <label class="field" id="cityPick"><span data-t="fCity"></span><select id="j-city"></select></label>
-          <label class="field" id="cityFree" hidden><span data-t="fCity"></span><input id="j-cityText" autocomplete="address-level2"><em class="err" id="e-cityText"></em></label>
-          <label class="field"><span data-t="fPerson"></span><input id="j-person" autocomplete="name"><em class="err" id="e-person"></em></label>
-          <label class="field"><span data-t="fContact"></span><input id="j-contact" autocomplete="on"><em class="err" id="e-contact"></em></label>
-        </div>
-        <label class="field"><span data-t="fNeed"></span><select id="j-need"></select></label>
-        <div class="row"><button class="btn" type="submit" id="next1" data-t="next">Continue</button></div>
-        <em class="err" id="e-send1" role="alert"></em>
-      </form>
-
-      <div class="pane" id="p2" hidden>
-        <h3 id="p2name"></h3>
-        <p style="color:var(--muted);margin:14px 0 0" data-t="feeWhat"></p>
-        <div class="row"><a class="btn" id="payBtn" href="#" target="_blank" rel="noopener" data-t="pay">Open my file</a><button class="btn ghost" type="button" id="payNext" data-t="payNext" hidden>I have paid, continue</button><button class="btn ghost" type="button" id="back1" data-t="back">Back</button></div>
-        <p class="note" id="payRef" style="margin:12px 0 0"></p>
-        <p class="note" style="margin:12px 0 0" data-t="payMethods"></p>
-        <button class="linkbtn" type="button" id="demoPay" data-t="demoPay"></button>
-      </div>
-
-      <form class="pane" id="p3" hidden novalidate>
-        <p class="ok-line"><span class="m open" aria-hidden="true"></span><span id="paidLine"></span></p>
-        <p style="color:var(--muted);margin:0" id="bookLead"></p>
-        <div id="calWrap" class="row" hidden><a class="btn" id="calBtn" href="#" target="_blank" rel="noopener" data-t="openCal">Open the calendar</a></div>
-        <div id="slotWrap" class="grid2">
-          <label class="field"><span data-t="fDate"></span><input type="date" id="j-date"><em class="err" id="e-date"></em></label>
-          <label class="field"><span data-t="fSlot"></span><select id="j-slot"></select></label>
-        </div>
-        <div class="row" id="bookRow"><button class="btn" type="submit" id="bookBtn">Book the visit</button></div>
-        <em class="err" id="e-send3" role="alert"></em>
-      </form>
-
-      <div class="pane" id="p4" hidden role="status">
-        <h3 data-t="doneTitle">See you soon.</h3>
-        <p id="doneBody" style="color:#e2d9c9;margin:12px 0 0"></p>
-        <div class="row"><button class="btn ghost" type="button" id="showMine" data-t="showMine">Show it on the map</button></div>
-        <p class="note" id="demoNote" style="margin:14px 0 0" data-t="demoNote"></p>
-      </div>
-    </div>
+  <section class="band" id="join" aria-labelledby="h-join" style="margin-top:64px">
+    <h2 id="h-join" data-t="addTitle">Open your file</h2>
+    <p style="color:var(--muted);max-width:52ch;margin:14px 0 0" data-t="cfgLead"></p>
+    <div class="row" style="margin-top:32px"><a class="btn" href="projet.html" data-t="cfgH1">Compose your project</a><a class="btn ghost" href="espace.html" data-t="navClient">Client area</a></div>
   </section>
 </main>
 
@@ -201,17 +155,18 @@
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
+<script src="cfg-text.js?v=3"></script>
 <script>
 CONTENT.then(() => {
 const ORDER = ["done", "progress", "open", "own", "tbc"];
 const show = {done:true, progress:true, open:true, own:true, tbc:true};
-let places = PLACES.slice(), cur = 0, join = {}, step = 1;
+let places = PLACES.slice(), cur = 0;
 /* places with confirm:true are shown as "Status to confirm" until confirmed */
 const st = p => p.confirm ? "tbc" : p.status;
 const inCairo = p => p.lat >= CAIRO.lat0 && p.lat <= CAIRO.lat1 && p.lng >= CAIRO.lng0 && p.lng <= CAIRO.lng1;
 /* the demo point is only kept in this browser, and only in demo mode */
-if (!LIVE) try { const m = JSON.parse(localStorage.getItem("alk-mine") || "null"); if (m && m.mine) { places.push(m); join = m; } } catch (e) {}
+if (!LIVE) try { const m = JSON.parse(localStorage.getItem("alk-mine") || "null"); if (m && m.mine) places.push(m); } catch (e) {}
 
 /* ---------- world map: d3 + world-atlas (Natural Earth), zooms from the planet onto Egypt ---------- */
 const RIVERS = [{"cls":"eg main","lines":[[[32.8989,24.09],[32.9506,24.47],[32.8697,24.98],[32.6404,25.69],[32.7303,26.16],[32.2494,26.05],[31.7011,26.56],[31.1798,27.18],[30.7506,28.1],[31.1011,29.07],[31.2292,30.05]]]},{"cls":"eg branch","lines":[[[31.2292,30.05],[30.8494,30.6],[30.5506,31.1],[30.4,31.45]],[[31.2292,30.05],[31.3011,30.8],[31.6,31.2],[31.8,31.52]]]},{"cls":"eg lake","lines":[[[32.8989,24.09],[32.7506,23.6],[32.2989,23.0],[31.8,22.4],[31.4562,22.07]]]},{"cls":"ca main","lines":[[[31.25498,29.94002],[31.235,29.97998],[31.22496,30.00999],[31.22204,30.02997],[31.22697,30.04497],[31.22998,30.05997],[31.23299,30.07498],[31.24503,30.10001],[31.25498,30.13002],[31.262,30.177]]]},{"cls":"ca branch","lines":[[[31.22396,30.03999],[31.21401,30.055],[31.21602,30.07],[31.23098,30.08003]]]}];
@@ -337,110 +292,8 @@ $("zout").onclick = () => { if (ready) svgSel.transition().duration(reduce ? 0 :
 new ResizeObserver(() => place()).observe($("stage"));
 initMap();
 
-/* join flow */
-const localDay = (plusDays) => { const x = new Date(); x.setDate(x.getDate() + plusDays); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
-const newRef = () => "ALK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
-const validContact = v => { const c = v.replace(/[\s\-().]/g, ""); return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.trim()) || /^\+?\d{8,15}$/.test(c); };
-const calMode = () => !!SETTINGS.CALENDAR_LINK;
+initLang(renderMap);
 
-/* sends the file to SETTINGS.FORM_ENDPOINT (JSON). In demo mode nothing is sent. */
-async function send(stage, btn, errId){
-  if (!LIVE) return true;
-  const d = t(), label = btn.textContent;
-  btn.disabled = true; btn.textContent = d.sending; $(errId).textContent = "";
-  try {
-    const r = await fetch(SETTINGS.FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"},
-      body:JSON.stringify({stage, reference:join.ref, restaurant:join.name, country:countryName(join.country, "en"), country_code:join.country, city:join.cityName, person:join.person, contact:join.contact, need:T.en.needs[join.need], visit_date:join.date || "", visit_time:join.slot || "", calendar:calMode(), language:LANG})});
-    if (!r.ok) throw new Error(r.status);
-    return true;
-  } catch (e) { $(errId).textContent = d.eSend; return false; }
-  finally { btn.disabled = false; btn.textContent = label; }
-}
-function go(n){
-  step = n; ["p1", "p2", "p3", "p4"].forEach((id, k) => $(id).hidden = k + 1 !== n);
-  document.querySelectorAll("#stepper li").forEach((li, k) => { li.className = k + 1 < n ? "ok" : ""; li.removeAttribute("aria-current"); if (k + 1 === Math.min(n, 3)) li.setAttribute("aria-current", "step"); });
-}
-function when(){ return join.date ? t().at(join.date, join.slot) : ""; }
-function renderJoin(){
-  const d = t();
-  const country = $("j-country").value || "EG";
-  const names = COUNTRIES.map(c => [c, countryName(c, LANG)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
-  const eg = names.find(n => n[0] === "EG");
-  $("j-country").innerHTML = [eg].concat(names.filter(n => n[0] !== "EG")).map(([c, n]) => `<option value="${c}"${c === country ? " selected" : ""}>${esc(n)}</option>`).join("");
-  cityMode();
-  const city = $("j-city").value || "cairo";
-  $("j-city").innerHTML = Object.keys(CITIES).map(k => `<option value="${k}"${k === city ? " selected" : ""}>${d.cities[k]}</option>`).join("");
-  const need = $("j-need").selectedIndex;
-  $("j-need").innerHTML = d.needs.map(n => `<option>${esc(n)}</option>`).join(""); if (need > 0) $("j-need").selectedIndex = need;
-  const slot = $("j-slot").selectedIndex;
-  $("j-slot").innerHTML = d.slots.map(s => `<option>${s}</option>`).join(""); if (slot > 0) $("j-slot").selectedIndex = slot;
-  $("p2name").textContent = join.name || "";
-  $("payRef").textContent = LIVE && join.ref ? d.payRef(join.ref) : "";
-  $("paidLine").textContent = LIVE ? d.paidLineLive : d.paidLine;
-  $("bookLead").textContent = calMode() ? d.bookLeadCal : d.bookLead;
-  $("bookBtn").textContent = calMode() ? d.calDone : d.book;
-  if (join.name && step === 4) $("doneBody").textContent = LIVE ? d.doneLive(join.name, when()) : d.doneBody(join.name, when());
-  $("demoNote").hidden = LIVE;
-  $("demoPay").hidden = LIVE;
-  $("payNext").hidden = !LIVE;
-  $("showMine").hidden = LIVE;
-  ["name", "cityText", "person", "contact", "date", "send1", "send3"].forEach(k => { $("e-" + k).textContent = ""; });
-}
-const isEgypt = () => $("j-country").value === "EG";
-function cityMode(){ $("cityPick").hidden = !isEgypt(); $("cityFree").hidden = isEgypt(); }
-$("j-country").addEventListener("change", cityMode);
-function check(fields){
-  let first = null;
-  fields.forEach(([k, ok, msg]) => { const f = $("j-" + k); f.setAttribute("aria-invalid", !ok); $("e-" + k).textContent = ok ? "" : msg; if (!ok && !first) first = f; });
-  if (first) first.focus(); return !first;
-}
-$("p1").addEventListener("submit", async e => {
-  e.preventDefault(); const d = t();
-  const v = k => $("j-" + k).value.trim();
-  if (!check([["name", v("name").length > 1, d.eReq], ...(isEgypt() ? [] : [["cityText", v("cityText").length > 1, d.eCity]]), ["person", v("person").length > 1, d.eReq], ["contact", validContact(v("contact")), d.eContact]])) return;
-  join = {ref:join.ref || newRef(), name:v("name"), country:$("j-country").value, city:isEgypt() ? $("j-city").value : "", cityName:isEgypt() ? T.en.cities[$("j-city").value] : v("cityText"), person:v("person"), contact:v("contact"), need:$("j-need").selectedIndex};
-  if (!await send("file", $("next1"), "e-send1")) return;
-  $("p2name").textContent = join.name;
-  $("payRef").textContent = LIVE ? d.payRef(join.ref) : "";
-  const pay = $("payBtn");
-  if (SETTINGS.REVOLUT_PAYMENT_LINK) { pay.href = SETTINGS.REVOLUT_PAYMENT_LINK; pay.removeAttribute("aria-disabled"); pay.style.opacity = ""; pay.style.cursor = ""; }
-  else { pay.removeAttribute("href"); pay.setAttribute("aria-disabled", "true"); pay.style.opacity = ".45"; pay.style.cursor = "not-allowed"; }
-  go(2);
-});
-$("back1").onclick = () => go(1);
-function toBooking(){
-  const tomorrow = localDay(1);
-  $("j-date").min = tomorrow; if (!$("j-date").value || $("j-date").value < tomorrow) $("j-date").value = tomorrow;
-  $("calWrap").hidden = !calMode(); $("slotWrap").hidden = calMode();
-  if (calMode()) $("calBtn").href = SETTINGS.CALENDAR_LINK;
-  go(3); (calMode() ? $("calBtn") : $("j-date")).focus();
-}
-$("demoPay").onclick = toBooking;
-$("payNext").onclick = toBooking;
-$("p3").addEventListener("submit", async e => {
-  e.preventDefault(); const d = t();
-  if (calMode()) { join.date = ""; join.slot = ""; }
-  else {
-    if (!check([["date", !!$("j-date").value && $("j-date").value >= $("j-date").min, d.eReq]])) return;
-    join.date = $("j-date").value; join.slot = $("j-slot").value;
-  }
-  if (!await send("visit", $("bookBtn"), "e-send3")) return;
-  if (LIVE) {
-    $("doneBody").textContent = d.doneLive(join.name, when());
-  } else {
-    const c = CITIES[join.city];
-    Object.assign(join, {status:"open", type:"restaurant", mine:true}, c ? {lat:c[0] + .004, lng:c[1] - .006} : {noPin:true, lat:0});
-    try { localStorage.setItem("alk-mine", JSON.stringify(join)); } catch (err) {}
-    places = PLACES.concat(join); cur = places.length - 1;
-    $("doneBody").textContent = d.doneBody(join.name, when());
-    renderMap();
-  }
-  go(4);
-});
-$("showMine").onclick = () => { show.open = true; renderMap(); const p = places[places.length - 1]; zoomPoint(p, inCairo(p) ? kCa : kEg * 2); card(places.length - 1, true); $("explore").scrollIntoView({block:"start"}); };
-
-go(1);
-initLang(() => { renderMap(); renderJoin(); });
 });
 </script>
 </body>
