@@ -1,1 +1,7 @@
-{"revolut_payment_link":"https://revolut.me/omarxfpdp?amount=100000&currency=USD","form_endpoint":"https://formspree.io/f/mqpqngng","calendar_link":""}
+{
+  "revolut_payment_link": "https://revolut.me/omarxfpdp?amount=100000&currency=USD",
+  "form_endpoint": "https://formspree.io/f/mqpqngng",
+  "calendar_link": "",
+  "supabase_url": "https://metvadtozemvrsqsrqok.supabase.co",
+  "supabase_anon_key": "sb_publishable_qeuGYDeu3SYFYt9SgElfMQ_D0BcPU8m"
+}
