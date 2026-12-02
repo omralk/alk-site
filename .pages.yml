@@ -1,1 +1,363 @@
-{"media":{"input":"alk-site-github/img","output":"/img","rename":"safe","extensions":["jpg","jpeg","png","webp"]},"content":[{"name":"settings","label":"Réglages (paiement, formulaire, calendrier)","type":"file","path":"alk-site-github/content/settings.json","format":"json","fields":[{"name":"revolut_payment_link","label":"Lien de paiement Revolut (ouverture du dossier)","type":"string"},{"name":"form_endpoint","label":"Adresse du formulaire Formspree","type":"string"},{"name":"calendar_link","label":"Lien Calendly pour la visite (facultatif)","type":"string"}]},{"name":"places","label":"Lieux sur la carte","type":"file","path":"alk-site-github/content/places.json","format":"json","list":true,"fields":[{"name":"name","label":"Nom","type":"string","required":true},{"name":"status","label":"Statut","type":"select","options":{"values":[{"name":"done","label":"Réalisé"},{"name":"progress","label":"Projet en cours"},{"name":"open","label":"Dossier ouvert"},{"name":"own","label":"Nos maisons"}]}},{"name":"confirm","label":"Statut encore à confirmer (point gris)","type":"boolean"},{"name":"type","label":"Type de lieu","type":"select","options":{"values":[{"name":"restaurant","label":"Restaurant"},{"name":"bistro","label":"Bistrot"},{"name":"boat","label":"Restaurant sur un bateau"},{"name":"residence","label":"Résidence de luxe"},{"name":"hotel","label":"Restaurant d'hôtel"},{"name":"cafe","label":"Café"},{"name":"own","label":"Fondé par Mohammad Elkhaldy"}]}},{"name":"photo","label":"Photo","type":"image"},{"name":"description_fr","label":"Description (français)","type":"text"},{"name":"description_en","label":"Description (anglais)","type":"text"},{"name":"description_ar","label":"Description (arabe)","type":"text"},{"name":"location","label":"Ville / quartier affiché (ex. Zamalek, Le Caire)","type":"string"},{"name":"area","label":"Quartier (traduit automatiquement)","type":"select","options":{"values":[{"name":"none","label":"Aucun"},{"name":"zamalek","label":"Zamalek"},{"name":"zayed","label":"Sheikh Zayed"},{"name":"katameya","label":"Katameya"},{"name":"nasr","label":"Nasr City"},{"name":"heliopolis","label":"Héliopolis"},{"name":"dokki","label":"Dokki"},{"name":"almaza","label":"Almaza"},{"name":"paris","label":"Région parisienne"}]}},{"name":"lat","label":"Latitude (Google Maps, 1er nombre)","type":"number"},{"name":"lng","label":"Longitude (Google Maps, 2e nombre)","type":"number"},{"name":"noPin","label":"Adresse pas encore connue","type":"boolean"},{"name":"lab","label":"Position du nom","type":"select","options":{"values":[{"name":"r","label":"Droite"},{"name":"l","label":"Gauche"},{"name":"t","label":"Dessus"},{"name":"b","label":"Dessous"}]}},{"name":"map","label":"Lien Google Maps","type":"string"},{"name":"ig","label":"Lien Instagram","type":"string"}]},{"name":"gallery","label":"Photos de Notre histoire","type":"file","path":"alk-site-github/content/gallery.json","format":"json","list":true,"fields":[{"name":"image","label":"Photo","type":"image","required":true},{"name":"alt_fr","label":"Description courte (français)","type":"string"},{"name":"alt_en","label":"Description courte (anglais)","type":"string"},{"name":"alt_ar","label":"Description courte (arabe)","type":"string"}]}]}
+{
+  "media": {
+    "input": "alk-site-github/img",
+    "output": "/img",
+    "rename": "safe",
+    "extensions": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp"
+    ]
+  },
+  "content": [
+    {
+      "name": "settings",
+      "label": "Réglages (paiement, formulaire, calendrier)",
+      "type": "file",
+      "path": "alk-site-github/content/settings.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "revolut_payment_link",
+          "label": "Lien de paiement Revolut (ouverture du dossier)",
+          "type": "string",
+          "description": "Ex. https://revolut.me/xxx. Le montant est calculé selon les choix du client (prix ci-dessous) et pré-rempli."
+        },
+        {
+          "name": "form_endpoint",
+          "label": "Adresse du formulaire (Formspree)",
+          "type": "string",
+          "description": "Ex. https://formspree.io/f/xxxxxxx. Les demandes y sont envoyées. Le paiement n'est actif que si ce champ ET le lien Revolut sont remplis."
+        },
+        {
+          "name": "calendar_link",
+          "label": "Lien de réservation de visite (Calendly, facultatif)",
+          "type": "string",
+          "description": "Ex. https://calendly.com/... Vide = le client choisit une date et une heure sur le site."
+        },
+        {
+          "name": "price_restaurant",
+          "label": "Prix de base ($) : Restaurant",
+          "type": "number",
+          "description": "Montant de base pour ouvrir un dossier de ce type. Vide = 1000."
+        },
+        {
+          "name": "price_cafe",
+          "label": "Prix de base ($) : Café",
+          "type": "number",
+          "description": "Montant de base pour ouvrir un dossier de ce type. Vide = 1000."
+        },
+        {
+          "name": "price_hotel",
+          "label": "Prix de base ($) : Restaurant d'hôtel",
+          "type": "number",
+          "description": "Montant de base pour ouvrir un dossier de ce type. Vide = 1000."
+        },
+        {
+          "name": "price_lounge",
+          "label": "Prix de base ($) : Bar et lounge",
+          "type": "number",
+          "description": "Montant de base pour ouvrir un dossier de ce type. Vide = 1000."
+        },
+        {
+          "name": "price_cloud",
+          "label": "Prix de base ($) : Cuisine de livraison",
+          "type": "number",
+          "description": "Montant de base pour ouvrir un dossier de ce type. Vide = 1000."
+        },
+        {
+          "name": "price_catering",
+          "label": "Prix de base ($) : Traiteur et événements",
+          "type": "number",
+          "description": "Montant de base pour ouvrir un dossier de ce type. Vide = 1000."
+        },
+        {
+          "name": "extra_concept",
+          "label": "Supplément ($) : Concept et positionnement",
+          "type": "number",
+          "description": "Ajouté au total si le client coche ce service. 0 = inclus."
+        },
+        {
+          "name": "extra_menu",
+          "label": "Supplément ($) : Carte et coûts",
+          "type": "number",
+          "description": "Ajouté au total si le client coche ce service. 0 = inclus."
+        },
+        {
+          "name": "extra_kitchen",
+          "label": "Supplément ($) : Conception de la cuisine",
+          "type": "number",
+          "description": "Ajouté au total si le client coche ce service. 0 = inclus."
+        },
+        {
+          "name": "extra_experience",
+          "label": "Supplément ($) : Expérience client",
+          "type": "number",
+          "description": "Ajouté au total si le client coche ce service. 0 = inclus."
+        },
+        {
+          "name": "extra_team",
+          "label": "Supplément ($) : Équipe et formation",
+          "type": "number",
+          "description": "Ajouté au total si le client coche ce service. 0 = inclus."
+        },
+        {
+          "name": "extra_opening",
+          "label": "Supplément ($) : Accompagnement à l'ouverture",
+          "type": "number",
+          "description": "Ajouté au total si le client coche ce service. 0 = inclus."
+        },
+        {
+          "name": "supabase_url",
+          "label": "Espace client - adresse du projet Supabase",
+          "type": "string",
+          "description": "Ex. https://xxxx.supabase.co. Vide = pas de comptes clients."
+        },
+        {
+          "name": "supabase_anon_key",
+          "label": "Espace client - clé publique Supabase (anon / publishable)",
+          "type": "string",
+          "description": "Clé publique uniquement. Ne jamais mettre la clé secrète (service_role)."
+        }
+      ]
+    },
+    {
+      "name": "places",
+      "label": "Lieux sur la carte",
+      "type": "file",
+      "path": "alk-site-github/content/places.json",
+      "format": "json",
+      "list": true,
+      "fields": [
+        {
+          "name": "name",
+          "label": "Nom",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "status",
+          "label": "Statut",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "name": "done",
+                "label": "Réalisé (champagne)"
+              },
+              {
+                "name": "progress",
+                "label": "Projet en cours (bronze)"
+              },
+              {
+                "name": "open",
+                "label": "Dossier ouvert (sable)"
+              },
+              {
+                "name": "own",
+                "label": "Nos maisons (Jouri, Les Secrets, 80%)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "confirm",
+          "label": "Statut encore à confirmer (point gris)",
+          "type": "boolean"
+        },
+        {
+          "name": "type",
+          "label": "Type de lieu",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "name": "restaurant",
+                "label": "Restaurant"
+              },
+              {
+                "name": "bistro",
+                "label": "Bistrot"
+              },
+              {
+                "name": "boat",
+                "label": "Restaurant sur un bateau"
+              },
+              {
+                "name": "residence",
+                "label": "Résidence de luxe"
+              },
+              {
+                "name": "hotel",
+                "label": "Restaurant d'hôtel"
+              },
+              {
+                "name": "cafe",
+                "label": "Café"
+              },
+              {
+                "name": "own",
+                "label": "Fondé par Mohammad Elkhaldy"
+              }
+            ]
+          }
+        },
+        {
+          "name": "photo",
+          "label": "Photo",
+          "type": "image"
+        },
+        {
+          "name": "description_fr",
+          "label": "Description du travail (français)",
+          "type": "text"
+        },
+        {
+          "name": "description_en",
+          "label": "Description du travail (anglais)",
+          "type": "text"
+        },
+        {
+          "name": "description_ar",
+          "label": "Description du travail (arabe)",
+          "type": "text"
+        },
+        {
+          "name": "location",
+          "label": "Ville / quartier affiché",
+          "type": "string",
+          "description": "Ex. Zamalek, Le Caire. Si vide, le quartier choisi ci-dessous est utilisé."
+        },
+        {
+          "name": "area",
+          "label": "Quartier (traduit automatiquement)",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "name": "none",
+                "label": "Aucun"
+              },
+              {
+                "name": "zamalek",
+                "label": "Zamalek, Le Caire"
+              },
+              {
+                "name": "zayed",
+                "label": "Sheikh Zayed, Gizeh"
+              },
+              {
+                "name": "katameya",
+                "label": "Katameya, Nouveau Caire"
+              },
+              {
+                "name": "nasr",
+                "label": "Nasr City, Le Caire"
+              },
+              {
+                "name": "heliopolis",
+                "label": "Héliopolis, Le Caire"
+              },
+              {
+                "name": "dokki",
+                "label": "Dokki, Gizeh"
+              },
+              {
+                "name": "almaza",
+                "label": "Almaza, Héliopolis"
+              },
+              {
+                "name": "paris",
+                "label": "Région parisienne"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lat",
+          "label": "Latitude (Google Maps)",
+          "type": "number",
+          "description": "Dans Google Maps, clic droit sur le lieu : le premier nombre."
+        },
+        {
+          "name": "lng",
+          "label": "Longitude (Google Maps)",
+          "type": "number",
+          "description": "Le deuxième nombre."
+        },
+        {
+          "name": "noPin",
+          "label": "Adresse pas encore connue (pas de point sur la carte)",
+          "type": "boolean"
+        },
+        {
+          "name": "lab",
+          "label": "Position du nom à côté du point",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "name": "r",
+                "label": "Droite"
+              },
+              {
+                "name": "l",
+                "label": "Gauche"
+              },
+              {
+                "name": "t",
+                "label": "Dessus"
+              },
+              {
+                "name": "b",
+                "label": "Dessous"
+              }
+            ]
+          }
+        },
+        {
+          "name": "map",
+          "label": "Lien Google Maps",
+          "type": "string"
+        },
+        {
+          "name": "ig",
+          "label": "Lien Instagram",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "gallery",
+      "label": "Photos de « Notre histoire »",
+      "type": "file",
+      "path": "alk-site-github/content/gallery.json",
+      "format": "json",
+      "list": true,
+      "fields": [
+        {
+          "name": "image",
+          "label": "Photo",
+          "type": "image",
+          "required": true
+        },
+        {
+          "name": "alt_fr",
+          "label": "Description courte (français, pour les malvoyants)",
+          "type": "string"
+        },
+        {
+          "name": "alt_en",
+          "label": "Description courte (anglais)",
+          "type": "string"
+        },
+        {
+          "name": "alt_ar",
+          "label": "Description courte (arabe)",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}
