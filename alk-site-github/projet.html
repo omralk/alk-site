@@ -340,11 +340,10 @@ async function send(stage, btn, errId){
   } catch (e) { $(errId).textContent = d.eSend; return false; }
   finally { btn.disabled = false; btn.textContent = lab; }
 }
-/* saves the project in Supabase. Returns false when it could not (it then waits in this browser). */
+/* saves the project in the client's account (Supabase). Returns false when it must wait for a sign-in. */
 async function saveRemote(){
-  if (!client) return false;
-  /* saved even before the email is confirmed: the client sees it once signed in with this email */
-  const {error} = await client.from("projects").insert({ref:file.ref, venue:file.venue, country:file.country, city:file.cityName, person:file.person, phone:file.phone, email:file.email.toLowerCase(), config:file.cfg, total:file.total, ...(session ? {} : {user_id:null})});
+  if (!client || !session) return false;
+  const {error} = await client.from("projects").insert({ref:file.ref, venue:file.venue, country:file.country, city:file.cityName, person:file.person, phone:file.phone, email:session.user.email, config:file.cfg, total:file.total});
   return !error;
 }
 $("s4").addEventListener("submit", async e => {
@@ -362,7 +361,7 @@ $("s4").addEventListener("submit", async e => {
         : await client.auth.signUp({email, password, options:{data:{name:v("person")}, emailRedirectTo:new URL("espace.html", location.href).href}});
       if (r.error) {
         if (/registered|exists/i.test(r.error.message)) { loginMode = true; renderAcct(); $("e-email").textContent = d.eExists; $("j-pass").focus(); }
-        else $("e-pass").textContent = loginMode ? d.eAuth : d.eSend;
+        else $("e-pass").textContent = loginMode ? d.eAuth : r.error.message;
         return;
       }
       session = r.data.session;
