@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ALK Hospitality · Your project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=3">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+.intro{padding-block:44px 28px;max-width:62ch}
+.intro .kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.intro h1{font-size:clamp(40px,4.8vw,66px);font-weight:300}
+.intro p:last-child{color:var(--muted);margin:16px 0 0}
+.cfg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:start;padding-bottom:96px}
+.studio{position:sticky;top:96px}
+.stage3d{position:relative;height:min(62vh,600px);border:1px solid var(--line);background:#0c0a08;overflow:hidden;direction:ltr}
+.stage3d canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.views{position:absolute;top:14px;inset-inline-start:14px;display:flex;border:1px solid var(--line2);background:rgba(12,10,8,.8)}
+.views button{min-height:38px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet)}
+.views button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.hint{position:absolute;bottom:12px;inset-inline-start:14px;margin:0;font-size:12px;color:var(--quiet);pointer-events:none}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;margin:0;text-align:center;color:var(--muted)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:1px solid var(--line);border-top:0}
+.figs div{padding:14px 16px;border-inline-end:1px solid var(--line)}
+.figs div:last-child{border:0}
+.figs dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet)}
+.figs dd{margin:4px 0 0;font:300 30px/1.1 var(--display);color:var(--ink);font-variant-numeric:lining-nums}
+.figs dd small{font:300 14px var(--sans);color:var(--muted)}
+.studio .note{margin:10px 0 0}
+#shortNote{color:var(--red-ink)}
+.steps{display:flex;list-style:none;margin:0 0 22px;padding:0;border:1px solid var(--line);overflow-x:auto}
+.steps li{flex:1;padding:12px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);border-inline-end:1px solid var(--line);white-space:nowrap;text-align:center}
+.steps li:last-child{border:0}
+.steps li[aria-current=step]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.steps li.ok{color:var(--muted);cursor:pointer}
+.steps li.ok:hover{color:var(--ink)}
+.pane{border:1px solid var(--line);background:var(--panel);padding:28px}
+.pane h3{font-size:32px;font-weight:300;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.opt{position:relative;display:block;padding:16px 16px 16px 46px;border:1px solid var(--line2);cursor:pointer;transition:border-color .25s,background .25s}
+:root[dir=rtl] .opt{padding:16px 46px 16px 16px}
+.opt:hover{border-color:var(--quiet)}
+.opt input{position:absolute;top:19px;inset-inline-start:16px;width:16px;height:16px;margin:0;accent-color:var(--red)}
+.opt b{display:block;font:400 21px/1.2 var(--display);color:var(--ink)}
+.opt span{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+.opt em{position:absolute;top:16px;inset-inline-end:14px;font-style:normal;font-size:13px;color:var(--red)}
+.opt:has(input:checked){border-color:var(--red);background:linear-gradient(180deg,rgba(201,169,110,.09),transparent)}
+.opt:has(input:focus-visible){outline:2px solid var(--olive);outline-offset:2px}
+.svc .opt{padding-inline-end:90px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.rng{display:block;margin-top:18px}
+.rng>span{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rng .in{display:flex;gap:12px;align-items:center}
+.rng input[type=range]{flex:1;accent-color:var(--red);min-height:32px}
+.rng input[type=number]{width:96px;min-height:42px;padding:8px 10px;background:var(--bg);border:1px solid var(--line2);font-size:16px;text-align:center}
+.rng input[type=number]:focus{outline:none;border-color:var(--olive)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line2);font-size:14px;color:var(--muted);transition:border-color .2s,color .2s}
+.chips input:checked+span{border-color:var(--red);color:var(--ink);background:rgba(201,169,110,.08)}
+.chips input:focus-visible+span{outline:2px solid var(--olive);outline-offset:2px}
+.grp{margin-top:22px}
+.grp>p{margin:0;font-size:13px;color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+.total span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.total b{font:300 40px/1 var(--display);color:var(--ink)}
+.recap{list-style:none;margin:18px 0 0;padding:0}
+.recap li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recap li span:first-child{color:var(--quiet)}
+.recap li span:last-child{text-align:end}
+.acct{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.acct p{margin:0;font-size:14px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;margin-top:10px;color:var(--steel);text-decoration:underline;cursor:pointer;font-size:14px;min-height:40px;text-align:start}
+.ok-line{display:flex;align-items:center;gap:10px;color:var(--ink);margin:0 0 6px}
+.m{flex:none;display:inline-block;width:14px;height:14px;border-radius:50%;border:2px dashed var(--steel)}
+@media(max-width:980px){
+  .cfg{grid-template-columns:minmax(0,1fr);gap:18px}
+  .studio{top:64px;z-index:5;background:var(--bg);padding-bottom:8px}
+  .stage3d{height:36vh;min-height:220px}
+  .figs dd{font-size:22px}.figs div{padding:8px 10px}.figs dt{font-size:10px;letter-spacing:.1em}
+  .studio .note:not(#shortNote){display:none}
+  .hint{display:none}
+}
+@media(max-width:600px){.opts,.dims{grid-template-columns:minmax(0,1fr)}.dims{grid-template-columns:repeat(3,minmax(0,1fr))}.pane{padding:18px}.steps li{padding:10px 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="ALK Hospitality &amp; Development">
+      <svg viewBox="0 0 236 60" aria-hidden="true"><mask id="toqueCut"><rect x="10" y="0" width="28" height="34" fill="#fff"/><g fill="#000"><rect x="18" y="8.5" width="1.5" height="9.5" rx=".75"/><rect x="21.8" y="8" width="1.5" height="10.5" rx=".75"/><rect x="25.6" y="8" width="1.5" height="10.5" rx=".75"/><rect x="29.4" y="8.5" width="1.5" height="9.5" rx=".75"/></g></mask><g class="toque" fill="#c9a96e"><path mask="url(#toqueCut)" d="M14 24V7.6c0-2 1.4-3.3 3.3-3.4 4.5-.5 9-.5 13.4 0 1.9.1 3.3 1.4 3.3 3.4V24Z"/><rect x="14" y="26" width="20" height="4.2"/></g><g fill="#f2ebdf"><g class="kl"><g transform="translate(1 30) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g><g class="kr"><g transform="translate(47 30) scale(-1 1) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g></g><g class="wm"><text x="60" y="33" fill="#f2ebdf" font-family="Cormorant Garamond,Georgia,serif" font-size="34" font-weight="600" letter-spacing="6">ALK</text><text x="61.5" y="47.5" fill="#c9a96e" font-family="Jost,Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="500" letter-spacing="2.2">HOSPITALITY &amp; DEVELOPMENT</text></g></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main"><a href="index.html" data-t="navHome">Home</a><a href="map.html" data-t="navMap">Our map</a><a href="espace.html" data-t="navClient">Client area</a></nav>
+      <div class="langs" id="langs" role="group" aria-label="Language / Langue / اللغة"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button><button type="button" data-l="ar" lang="ar" aria-pressed="false">عربي</button></div>
+      <a class="btn" href="projet.html" aria-current="page" data-t="cta">Open your file</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="kick" data-t="cfgKicker"></p>
+    <h1 data-t="cfgH1">Compose your project</h1>
+    <p data-t="cfgLead"></p>
+  </div>
+
+  <div class="cfg">
+    <section class="studio" aria-label="3D">
+      <div class="stage3d" id="stage3d">
+        <p class="nogl" id="noGl" data-t="noGl" hidden></p>
+        <div class="views" id="views" role="group" aria-label="View"><button type="button" data-v="3d" aria-pressed="true" data-t="view3d">3D</button><button type="button" data-v="plan" aria-pressed="false" data-t="viewPlan">Plan</button></div>
+        <p class="hint" data-t="dragHint"></p>
+      </div>
+      <dl class="figs" id="figs"></dl>
+      <p class="note" id="shortNote" aria-live="polite"></p>
+      <p class="note" data-t="sketchNote"></p>
+    </section>
+
+    <section aria-label="Configurator">
+      <ol class="steps" id="stepper"><li data-n="1" data-t="c1"></li><li data-n="2" data-t="c2"></li><li data-n="3" data-t="c3"></li><li data-n="4" data-t="c4"></li><li data-n="5" data-t="c5"></li><li data-n="6" data-t="c6"></li></ol>
+
+      <div class="pane" id="s1">
+        <h3 data-t="qType"></h3>
+        <div class="opts" id="types" role="radiogroup"></div>
+        <div class="row"><button class="btn" type="button" data-go="2" data-t="next">Continue</button></div>
+      </div>
+
+      <div class="pane" id="s2" hidden>
+        <h3 data-t="qSpace"></h3>
+        <div id="ranges"></div>
+        <div class="grp"><p data-t="fStyle"></p><div class="chips" id="styles" role="radiogroup"></div></div>
+        <div class="grp"><p data-t="fKitchen"></p><div class="chips" id="kitchens" role="radiogroup"></div></div>
+        <div class="grp"><p data-t="fTerrace"></p><div class="chips"><label><input type="checkbox" id="terrace"><span data-t="terraceYes"></span></label></div></div>
+        <div class="row"><button class="btn" type="button" data-go="3" data-t="next">Continue</button><button class="btn ghost" type="button" data-go="1" data-t="back">Back</button></div>
+      </div>
+
+      <div class="pane svc" id="s3" hidden>
+        <h3 data-t="qServices"></h3>
+        <div class="opts" id="services"></div>
+        <div class="total"><span data-t="total"></span><b id="total3"></b></div>
+        <div class="row"><button class="btn" type="button" data-go="4" data-t="next">Continue</button><button class="btn ghost" type="button" data-go="2" data-t="back">Back</button></div>
+      </div>
+
+      <form class="pane" id="s4" hidden novalidate>
+        <h3 data-t="qYou"></h3>
+        <label class="field"><span data-t="fVenue"></span><input id="j-venue" autocomplete="organization"><em class="err" id="e-venue"></em></label>
+        <div class="grid2">
+          <label class="field"><span data-t="fCountry"></span><select id="j-country" autocomplete="country"></select></label>
+          <label class="field" id="cityPick"><span data-t="fCity"></span><select id="j-city"></select></label>
+          <label class="field" id="cityFree" hidden><span data-t="fCity"></span><input id="j-cityText" autocomplete="address-level2"><em class="err" id="e-cityText"></em></label>
+          <label class="field"><span data-t="fPerson"></span><input id="j-person" autocomplete="name"><em class="err" id="e-person"></em></label>
+          <label class="field"><span data-t="fPhone"></span><input id="j-phone" type="tel" autocomplete="tel"><em class="err" id="e-phone"></em></label>
+        </div>
+        <div class="acct" id="acct">
+          <p id="acctLine"></p>
+          <div id="acctFields">
+            <div class="grid2">
+              <label class="field"><span data-t="fEmail"></span><input id="j-email" type="email" autocomplete="email"><em class="err" id="e-email"></em></label>
+              <label class="field" id="passWrap"><span data-t="fPassword"></span><input id="j-pass" type="password" autocomplete="new-password"><em class="err" id="e-pass"></em></label>
+            </div>
+            <button class="linkbtn" type="button" id="acctSwitch"></button>
+          </div>
+          <button class="linkbtn" type="button" id="logout" data-t="logout" hidden></button>
+        </div>
+        <div class="row"><button class="btn" type="submit" id="next4" data-t="next">Continue</button><button class="btn ghost" type="button" data-go="3" data-t="back">Back</button></div>
+        <em class="err" id="e-send4" role="alert"></em>
+      </form>
+
+      <div class="pane" id="s5" hidden>
+        <h3 data-t="recap"></h3>
+        <ul class="recap" id="recap"></ul>
+        <div class="total"><span data-t="total"></span><b id="total5"></b></div>
+        <p style="color:var(--muted);margin:16px 0 0" data-t="feeWhat"></p>
+        <p class="note" id="confirmNote" style="margin:12px 0 0;color:var(--red-ink)" hidden data-t="eConfirm"></p>
+        <div class="row"><a class="btn" id="payBtn" href="#" target="_blank" rel="noopener" data-t="payStep">Open my file</a><button class="btn ghost" type="button" id="payNext" data-t="payNext" hidden>I have paid, continue</button><button class="btn ghost" type="button" data-go="4" data-t="back">Back</button></div>
+        <p class="note" id="payRef" style="margin:12px 0 0"></p>
+        <p class="note" style="margin:8px 0 0" data-t="payMethods"></p>
+        <button class="linkbtn" type="button" id="demoPay" data-t="demoPay"></button>
+      </div>
+
+      <form class="pane" id="s6" hidden novalidate>
+        <p class="ok-line"><span class="m" aria-hidden="true"></span><span id="paidLine"></span></p>
+        <p style="color:var(--muted);margin:0" id="bookLead"></p>
+        <div id="calWrap" class="row" hidden><a class="btn" id="calBtn" href="#" target="_blank" rel="noopener" data-t="openCal">Open the calendar</a></div>
+        <div id="slotWrap" class="grid2">
+          <label class="field"><span data-t="fDate"></span><input type="date" id="j-date"><em class="err" id="e-date"></em></label>
+          <label class="field"><span data-t="fSlot"></span><select id="j-slot"></select></label>
+        </div>
+        <div class="row"><button class="btn" type="submit" id="bookBtn">Book the visit</button></div>
+        <em class="err" id="e-send6" role="alert"></em>
+      </form>
+
+      <div class="pane" id="s7" hidden role="status">
+        <h3 data-t="doneTitle">See you soon.</h3>
+        <p id="doneBody" style="color:#e2d9c9;margin:12px 0 0"></p>
+        <div class="row"><a class="btn" href="espace.html" data-t="doneClient">Go to my client area</a><a class="btn ghost" href="map.html" id="showMine" data-t="showMine">Show it on the map</a></div>
+        <p class="note" id="demoNote" style="margin:14px 0 0" data-t="demoNote"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span data-t="foot"></span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
+
+<script src="site.js?v=3"></script>
+<script src="cfg-text.js?v=3"></script>
+<script src="plan.js?v=3"></script>
+<script type="module">
+await CONTENT;
+const DRAFT = "alk-draft";
+let cfg = PLAN.clean((() => { try { return JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) { return null; } })());
+let step = 1, file = null, viewer = null, client = null, session = null, loginMode = false;
+
+/* ---------- 3D sketch ---------- */
+try { const m = await import("./alk3d.js?v=3"); viewer = m.createViewer($("stage3d")); }
+catch (e) { $("noGl").hidden = false; $("views").hidden = true; }
+document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
+
+const total = () => PLAN.price(cfg, SETTINGS.PRICES);
+function refresh(){
+  cfg = PLAN.clean(cfg);
+  try { localStorage.setItem(DRAFT, JSON.stringify(cfg)); } catch (e) {}
+  const d = t(), p = PLAN.layout(cfg);
+  if (viewer) viewer.update(p);
+  const fig = (k, v, u) => `<div><dt>${d[k]}</dt><dd>${v}${u ? ` <small>${u}</small>` : ""}</dd></div>`;
+  $("figs").innerHTML = fig("stArea", p.area + p.terraceArea, "m²") + fig("stKitchen", p.kitchenArea, "m²") + fig("stDining", p.diningArea, "m²") + (p.seat === "none" ? fig("stTerrace", p.terraceArea, "m²") : fig("stCap", p.capacity, ""));
+  $("shortNote").textContent = p.short && p.seat !== "none" ? d.short(p.capacity) : "";
+  $("total3").textContent = money(total());
+}
+
+/* ---------- step 1: project type ---------- */
+function renderTypes(){
+  const d = t();
+  $("types").innerHTML = PLAN.TYPE_KEYS.map(k => `<label class="opt"><input type="radio" name="type" value="${k}"${cfg.type === k ? " checked" : ""}><b>${esc(d.typeNames[k])}</b><span>${esc(d.typeDesc[k])}</span></label>`).join("");
+  $("types").querySelectorAll("input").forEach(i => i.onchange = () => { cfg.type = i.value; renderRanges(); refresh(); });
+}
+/* ---------- step 2: the space ---------- */
+const RANGES = [["length", "fLength", .5], ["width", "fWidth", .5], ["height", "fHeight", .1], ["covers", "fCovers", 1]];
+function renderRanges(){
+  const d = t();
+  $("ranges").innerHTML = RANGES.filter(r => r[0] !== "covers" || cfg.type !== "cloud").map(([k, lab, st]) => {
+    const [a, b] = PLAN.LIMITS[k], max = k === "covers" ? 400 : b;
+    return `<label class="rng"><span>${esc(d[lab])}</span><span class="in"><input type="range" min="${a}" max="${max}" step="${st}" value="${cfg[k]}" data-k="${k}" aria-label="${esc(d[lab])}"><input type="number" min="${a}" max="${b}" step="${st}" value="${cfg[k]}" data-k="${k}" inputmode="decimal" aria-label="${esc(d[lab])}"></span></label>`;
+  }).join("");
+  $("ranges").querySelectorAll("input").forEach(i => i.oninput = () => {
+    if (i.value === "") return;
+    cfg[i.dataset.k] = i.value;
+    $("ranges").querySelectorAll(`[data-k="${i.dataset.k}"]`).forEach(o => { if (o !== i) o.value = i.value; });
+    refresh();
+  });
+  $("ranges").querySelectorAll("input[type=number]").forEach(i => i.onchange = () => { refresh(); i.value = cfg[i.dataset.k]; });
+}
+function chips(id, name, keys, labels, cur){
+  $(id).innerHTML = keys.map(k => `<label><input type="radio" name="${name}" value="${k}"${cur === k ? " checked" : ""}><span>${esc(labels[k])}</span></label>`).join("");
+  $(id).querySelectorAll("input").forEach(i => i.onchange = () => { cfg[name] = i.value; refresh(); });
+}
+$("terrace").onchange = e => { cfg.terrace = e.target.checked; refresh(); };
+/* ---------- step 3: services ---------- */
+function renderServices(){
+  const d = t();
+  $("services").innerHTML = PLAN.SERVICE_KEYS.map(k => {
+    const p = SETTINGS.PRICES.services[k] || 0;
+    return `<label class="opt"><input type="checkbox" value="${k}"${cfg.services.includes(k) ? " checked" : ""}><b>${esc(d.services[k][0])}</b><span>${esc(d.services[k][1])}</span>${p ? `<em>${esc(d.plus(money(p)))}</em>` : ""}</label>`;
+  }).join("");
+  $("services").querySelectorAll("input").forEach(i => i.onchange = () => { cfg.services = [...$("services").querySelectorAll("input:checked")].map(x => x.value); refresh(); });
+}
+
+/* ---------- steps ---------- */
+function go(n){
+  step = n;
+  for (let k = 1; k <= 7; k++) $("s" + k).hidden = k !== n;
+  document.querySelectorAll("#stepper li").forEach(li => { const k = +li.dataset.n; li.className = k < n && n < 5 ? "ok" : k < n ? "done" : ""; li.toggleAttribute("aria-current", false); if (k === Math.min(n, 6)) li.setAttribute("aria-current", "step"); });
+  if (n === 5) renderRecap();
+  const top = document.querySelector(".cfg").getBoundingClientRect().top + scrollY - 90;
+  if (scrollY > top) scrollTo({top, behavior:"smooth"});
+}
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+$("stepper").onclick = e => { const li = e.target.closest("li.ok"); if (li) go(+li.dataset.n); };
+
+/* ---------- step 4: details and account ---------- */
+const isEgypt = () => $("j-country").value === "EG";
+function cityMode(){ $("cityPick").hidden = !isEgypt(); $("cityFree").hidden = isEgypt(); }
+$("j-country").addEventListener("change", cityMode);
+function renderForm(){
+  const d = t(), country = $("j-country").value || "EG", city = $("j-city").value || "cairo";
+  const names = COUNTRIES.map(c => [c, countryName(c, LANG)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
+  $("j-country").innerHTML = [names.find(n => n[0] === "EG")].concat(names.filter(n => n[0] !== "EG")).map(([c, n]) => `<option value="${c}"${c === country ? " selected" : ""}>${esc(n)}</option>`).join("");
+  $("j-city").innerHTML = Object.keys(CITIES).map(k => `<option value="${k}"${k === city ? " selected" : ""}>${d.cities[k]}</option>`).join("");
+  cityMode(); renderAcct();
+}
+function renderAcct(){
+  const d = t();
+  $("acct").hidden = false;
+  if (session) { $("acctLine").textContent = d.loggedAs(session.user.email); $("acctFields").hidden = true; $("logout").hidden = false; return; }
+  $("logout").hidden = true; $("acctFields").hidden = false;
+  /* without accounts we only need an email to reach the client */
+  const accounts = !!client;
+  $("acctLine").textContent = accounts ? (loginMode ? "" : d.accountNew) : "";
+  $("passWrap").hidden = !accounts; $("acctSwitch").hidden = !accounts;
+  $("acctSwitch").textContent = loginMode ? d.noAccount : d.haveAccount;
+  $("j-pass").autocomplete = loginMode ? "current-password" : "new-password";
+}
+$("acctSwitch").onclick = () => { loginMode = !loginMode; $("e-email").textContent = $("e-pass").textContent = ""; renderAcct(); };
+$("logout").onclick = async () => { await client.auth.signOut(); session = null; renderAcct(); };
+const validEmail = v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+const validPhone = v => /^\+?\d{8,15}$/.test(v.replace(/[\s\-().]/g, ""));
+function check(fields){
+  let first = null;
+  fields.forEach(([k, ok, msg]) => { const f = $("j-" + k); f.setAttribute("aria-invalid", !ok); $("e-" + k).textContent = ok ? "" : msg; if (!ok && !first) first = f; });
+  if (first) first.focus(); return !first;
+}
+const newRef = () => "ALK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+const svcNames = c => c.services.map(k => T.en.services[k][0]).join(", ");
+
+/* sends the file to Formspree (the owner's email). In demo mode nothing is sent. */
+async function send(stage, btn, errId){
+  if (!LIVE) return true;
+  const d = t(), lab = btn.textContent, p = PLAN.layout(file.cfg);
+  btn.disabled = true; btn.textContent = d.sending; $(errId).textContent = "";
+  try {
+    const r = await fetch(SETTINGS.FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify({
+      stage, reference:file.ref, _subject:`ALK ${file.ref} · ${file.venue} (${stage})`, email:file.email,
+      venue:file.venue, country:countryName(file.country, "en"), city:file.cityName, person:file.person, phone:file.phone,
+      project:T.en.typeNames[file.cfg.type], length_m:file.cfg.length, width_m:file.cfg.width, height_m:file.cfg.height, surface_m2:p.area,
+      terrace:file.cfg.terrace ? `yes (${p.terraceArea} m²)` : "no", covers_wanted:file.cfg.covers, capacity_estimate:p.capacity,
+      atmosphere:T.en.styles[file.cfg.style], kitchen:file.cfg.kitchen, services:svcNames(file.cfg), total_usd:file.total,
+      visit_date:file.date || "", visit_time:file.slot || "", account:session ? "yes" : "no", language:LANG})});
+    if (!r.ok) throw new Error(r.status);
+    return true;
+  } catch (e) { $(errId).textContent = d.eSend; return false; }
+  finally { btn.disabled = false; btn.textContent = lab; }
+}
+/* saves the project in the client's account (Supabase). Returns false when it must wait for a sign-in. */
+async function saveRemote(){
+  if (!client || !session) return false;
+  const {error} = await client.from("projects").insert({ref:file.ref, venue:file.venue, country:file.country, city:file.cityName, person:file.person, phone:file.phone, email:session.user.email, config:file.cfg, total:file.total});
+  return !error;
+}
+$("s4").addEventListener("submit", async e => {
+  e.preventDefault(); const d = t(), v = k => $("j-" + k).value.trim();
+  const needPass = !!client && !session;
+  if (!check([["venue", v("venue").length > 1, d.eReq], ...(isEgypt() ? [] : [["cityText", v("cityText").length > 1, d.eCity]]), ["person", v("person").length > 1, d.eReq], ["phone", validPhone(v("phone")), d.eContact],
+    ...(session ? [] : [["email", validEmail(v("email")), d.eEmail]]), ...(needPass ? [["pass", $("j-pass").value.length >= 8, d.ePassword]] : [])])) return;
+  const btn = $("next4"), lab = btn.textContent; $("e-send4").textContent = "";
+  let confirmLater = false;
+  if (needPass) {
+    btn.disabled = true; btn.textContent = d.sending;
+    try {
+      const email = v("email"), password = $("j-pass").value;
+      const r = loginMode ? await client.auth.signInWithPassword({email, password})
+        : await client.auth.signUp({email, password, options:{data:{name:v("person")}, emailRedirectTo:new URL("espace.html", location.href).href}});
+      if (r.error) {
+        if (/registered|exists/i.test(r.error.message)) { loginMode = true; renderAcct(); $("e-email").textContent = d.eExists; $("j-pass").focus(); }
+        else $("e-pass").textContent = loginMode ? d.eAuth : r.error.message;
+        return;
+      }
+      session = r.data.session;
+      /* email confirmation switched on: the project waits in this browser until the first sign-in */
+      if (!session) confirmLater = true;
+    } catch (err) { $("e-send4").textContent = d.eSend; return; }
+    finally { btn.disabled = false; btn.textContent = lab; }
+  }
+  file = {ref:file && file.ref || newRef(), venue:v("venue"), country:$("j-country").value, city:isEgypt() ? $("j-city").value : "", cityName:isEgypt() ? T.en.cities[$("j-city").value] : v("cityText"),
+    person:v("person"), phone:v("phone"), email:session ? session.user.email : v("email"), cfg:PLAN.clean(cfg), total:total(), status:"pending", created:new Date().toISOString()};
+  if (!await send("file", btn, "e-send4")) return;
+  const saved = await saveRemote();
+  saveLocal(localProjects().filter(x => x.ref !== file.ref).concat(saved ? [] : [file]));
+  $("confirmNote").hidden = !confirmLater;
+  renderAcct(); go(5);
+});
+
+/* ---------- step 5: recap and payment ---------- */
+function renderRecap(){
+  if (!file) return;
+  const d = t(), c = file.cfg, p = PLAN.layout(c);
+  const rows = [[d.c1, d.typeNames[c.type]], [d.qSpace, d.recapSpace(c.length, c.width, p.area) + (c.terrace ? ` + ${d.fTerrace.toLowerCase()} ${p.terraceArea} m²` : "")],
+    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], [d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed],
+    [d.c3, c.services.map(k => d.services[k][0]).join(", ") || "—"], [d.fVenue, file.venue]];
+  $("recap").innerHTML = rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("");
+  $("total5").textContent = money(file.total);
+  $("payRef").textContent = LIVE ? d.payRef(file.ref) : "";
+  const pay = $("payBtn"), link = payLink(file.total);
+  if (link) { pay.href = link; pay.removeAttribute("aria-disabled"); pay.style.opacity = ""; pay.style.cursor = ""; }
+  else { pay.removeAttribute("href"); pay.setAttribute("aria-disabled", "true"); pay.style.opacity = ".45"; pay.style.cursor = "not-allowed"; }
+  $("demoPay").hidden = LIVE; $("payNext").hidden = !LIVE;
+}
+
+/* ---------- step 6: the visit ---------- */
+const calMode = () => !!SETTINGS.CALENDAR_LINK;
+const localDay = n => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+function toBooking(){
+  const tomorrow = localDay(1);
+  $("j-date").min = tomorrow; if (!$("j-date").value || $("j-date").value < tomorrow) $("j-date").value = tomorrow;
+  $("calWrap").hidden = !calMode(); $("slotWrap").hidden = calMode();
+  if (calMode()) $("calBtn").href = SETTINGS.CALENDAR_LINK;
+  go(6); (calMode() ? $("calBtn") : $("j-date")).focus();
+}
+$("demoPay").onclick = toBooking; $("payNext").onclick = toBooking;
+const when = () => file && file.date ? t().at(file.date, file.slot) : "";
+$("s6").addEventListener("submit", async e => {
+  e.preventDefault(); const d = t();
+  if (calMode()) { file.date = ""; file.slot = ""; }
+  else { if (!check([["date", !!$("j-date").value && $("j-date").value >= $("j-date").min, d.eReq]])) return; file.date = $("j-date").value; file.slot = $("j-slot").value; }
+  if (!await send("visit", $("bookBtn"), "e-send6")) return;
+  if (client && session && file.date) await client.from("projects").update({visit_date:file.date, visit_slot:file.slot}).eq("ref", file.ref);
+  const list = localProjects(), i = list.findIndex(x => x.ref === file.ref); if (i > -1) { list[i] = file; saveLocal(list); }
+  if (!LIVE) {
+    /* demo: the project appears on the map in this browser only */
+    const c = CITIES[file.city];
+    try { localStorage.setItem("alk-mine", JSON.stringify(Object.assign({name:file.venue, status:"open", type:"restaurant", mine:true, date:file.date, slot:file.slot, city:file.city, country:file.country, cityName:file.cityName}, c ? {lat:c[0] + .004, lng:c[1] - .006} : {noPin:true, lat:0}))); } catch (err) {}
+  }
+  renderDone(); go(7);
+});
+function renderDone(){
+  const d = t(); if (!file) return;
+  $("doneBody").textContent = LIVE ? d.doneLive(file.venue, when()) : d.doneBody(file.venue, when());
+  $("demoNote").hidden = LIVE; $("showMine").hidden = LIVE;
+}
+function renderText(){
+  const d = t();
+  $("paidLine").textContent = LIVE ? d.paidLineLive : d.paidLine;
+  $("bookLead").textContent = calMode() ? d.bookLeadCal : d.bookLead;
+  $("bookBtn").textContent = calMode() ? d.calDone : d.book;
+  const slot = $("j-slot").selectedIndex; $("j-slot").innerHTML = d.slots.map(s => `<option>${s}</option>`).join(""); if (slot > 0) $("j-slot").selectedIndex = slot;
+}
+
+function render(){
+  const d = t();
+  renderTypes(); renderRanges();
+  chips("styles", "style", PLAN.STYLE_KEYS, d.styles, cfg.style);
+  chips("kitchens", "kitchen", ["open", "closed"], {open:d.kitchenOpen, closed:d.kitchenClosed}, cfg.kitchen);
+  $("terrace").checked = cfg.terrace;
+  renderServices(); renderForm(); renderText(); renderRecap(); renderDone(); refresh();
+}
+go(1);
+initLang(render);
+/* accounts: load the session in the background, the configurator works without it */
+sb().then(async c => {
+  client = c; if (!c) return;
+  session = (await c.auth.getSession()).data.session;
+  c.auth.onAuthStateChange((_, s) => { session = s; renderAcct(); });
+  if (session) { $("j-email").value = session.user.email; if (session.user.user_metadata && session.user.user_metadata.name && !$("j-person").value) $("j-person").value = session.user.user_metadata.name; }
+  renderAcct();
+}).catch(() => {});
+</script>
+</body>
+</html>
