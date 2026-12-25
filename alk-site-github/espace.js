@@ -4,7 +4,7 @@ let client = null, session = null, projects = [], cur = 0, viewer = null, mode =
 
 async function getViewer(){
   if (viewer !== null) return viewer;
-  try { const m = await import("./alk3d.js?v=4"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
+  try { const m = await import("./alk3d.js?v=8"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
   return viewer;
 }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
@@ -36,10 +36,10 @@ $("auth").addEventListener("submit", async e => {
     if (mode === "in") { const r = await client.auth.signInWithPassword({email, password}); if (r.error) return err("pass", d.eAuth); }
     else if (mode === "up") {
       const r = await client.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:location.href.split("#")[0]}});
-      if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", r.error.message);
+      if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", d.eSend);
       if (!r.data.session) $("authMsg").textContent = d.eConfirm;
     } else if (mode === "reset") { await client.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); $("authMsg").textContent = d.resetSent; }
-    else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", r.error.message); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
+    else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", d.eSend); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
   } catch (x) { $("authMsg").textContent = d.eSend; }
   finally { btn.disabled = false; btn.textContent = lab; }
 });
@@ -57,7 +57,10 @@ async function load(){
   }
   saveLocal(keep);
   const {data, error} = await client.from("projects").select("*").order("created_at", {ascending:false});
-  projects = error ? [] : data.map(r => ({ref:r.ref, venue:r.venue, country:r.country, cityName:r.city, person:r.person, phone:r.phone, email:r.email, cfg:PLAN.clean(r.config), total:+r.total, status:r.status, note:r.chef_note, date:r.visit_date, slot:r.visit_slot, created:r.created_at}));
+  /* a file changed before payment has versions (ALK-XXXXX_2): only the last one is shown */
+  const ver = r => { const [b, n] = r.ref.split("_"); return [b, +(n || 1)]; };
+  const last = r => r.status !== "pending" || !data.some(x => ver(x)[0] === ver(r)[0] && ver(x)[1] > ver(r)[1]);
+  projects = error ? [] : data.filter(last).map(r => ({ref:r.ref, venue:r.venue, country:r.country, cityName:r.city, person:r.person, phone:r.phone, email:r.email, cfg:PLAN.clean(r.config), total:+r.total, status:r.status, note:r.chef_note, date:r.visit_date, slot:r.visit_slot, created:r.created_at}));
 }
 const fmtDate = s => { try { return new Intl.DateTimeFormat(LANG === "ar" ? "ar-EG" : LANG, {dateStyle:"long"}).format(new Date(s)); } catch (e) { return s; } };
 function renderList(){
@@ -71,8 +74,8 @@ async function renderDetail(){
   const d = t(), c = p.cfg, L = PLAN.layout(c), st = p.status || "pending", k = FLOW.indexOf(st);
   const v = await getViewer(); if (v) v.update(L);
   const rows = [[d.c1, d.typeNames[c.type]], [d.qSpace, d.recapSpace(c.length, c.width, L.area) + (c.terrace ? ` + ${d.fTerrace.toLowerCase()} ${L.terraceArea} m²` : "")],
-    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], [d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed],
-    [d.c3, c.services.map(s => d.services[s][0]).join(", ") || "—"], [d.total, money(p.total)], ...(p.date ? [[d.c6, d.at(p.date, p.slot)]] : [])];
+    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], ...(c.type === "cloud" ? [] : [[d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed]]),
+    [d.c3, c.services.map(s => d.services[s][0]).join(", ") || d.svcNone], [d.total, money(p.total)], ...(p.date ? [[d.c6, d.at(fmtDate(p.date + "T12:00"), p.slot)]] : [])];
   const link = st === "pending" ? payLink(p.total) : "";
   $("dbody").innerHTML = `<span class="badge ${esc(st)}">${esc(d.status[st] || "")}</span>
     <h2 style="margin-top:10px">${esc(p.venue)}</h2>
