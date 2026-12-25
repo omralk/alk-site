@@ -4,7 +4,7 @@ let cfg = PLAN.clean((() => { try { return JSON.parse(localStorage.getItem(DRAFT
 let step = 1, signedUp = "", file = null, viewer = null, client = null, session = null, loginMode = false;
 
 /* ---------- 3D sketch ---------- */
-try { const m = await import("./alk3d.js?v=9"); viewer = m.createViewer($("stage3d")); }
+try { const m = await import("./alk3d.js?v=13"); viewer = m.createViewer($("stage3d")); }
 catch (e) { $("noGl").hidden = false; $("views").hidden = true; }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
 
@@ -112,7 +112,7 @@ function check(fields){
   fields.forEach(([k, ok, msg]) => { const f = $("j-" + k); f.setAttribute("aria-invalid", !ok); $("e-" + k).textContent = ok ? "" : msg; if (!ok && !first) first = f; });
   if (first) first.focus(); return !first;
 }
-const newRef = () => "ALK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+const newRef = () => "ELK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 const svcNames = c => c.services.map(k => T.en.services[k][0]).join(", ");
 
 /* sends the file to Formspree (the owner's email). In demo mode nothing is sent. */
@@ -122,7 +122,7 @@ async function send(stage, btn, errId){
   btn.disabled = true; btn.textContent = d.sending; $(errId).textContent = "";
   try {
     const r = await fetch(SETTINGS.FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify({
-      stage, reference:file.ref, _subject:`ALK ${file.ref} · ${file.venue} (${stage})`, email:file.email,
+      stage, reference:file.ref, _subject:`Elkhaldy ${file.ref} · ${file.venue} (${stage})`, email:file.email,
       venue:file.venue, country:countryName(file.country, "en"), city:file.cityName, person:file.person, phone:file.phone,
       project:T.en.typeNames[file.cfg.type], length_m:file.cfg.length, width_m:file.cfg.width, height_m:file.cfg.height, surface_m2:p.area,
       terrace:file.cfg.terrace ? `yes (${p.terraceArea} m²)` : "no", covers_wanted:file.cfg.covers, capacity_estimate:p.capacity,
