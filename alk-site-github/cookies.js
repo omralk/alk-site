@@ -62,7 +62,7 @@ function open(focus){
 /* footer: privacy page and cookie choice, reachable from everywhere */
 const foot = document.createElement("span");
 foot.innerHTML = `<a href="privacy.html" data-t="pvLink">${esc(t().pvLink)}</a> · <button class="flink" type="button" data-cookies data-t="ckManage">${esc(t().ckManage)}</button>`;
-document.querySelector("footer .wrap").append(foot);
+(document.querySelector("footer .legal") || document.querySelector("footer .wrap")).append(foot);
 document.addEventListener("click", e => { if (e.target.closest("[data-cookies]")) open(true); });
 CONTENT.then(() => {
   const c = read();
