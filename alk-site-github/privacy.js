@@ -1,7 +1,7 @@
 /* Text of the privacy page. Each section: [title, paragraph or list of points]. */
 const LEGAL = {
 en:[
-  ["Who we are", "This site is run by ALK Hospitality & Development. To ask a question about your data, write to us on Instagram: @elkhaldy_hospitality."],
+  ["Who we are", "This site is run by Elkhaldy Hospitality. To ask a question about your data, write to us on Instagram: @elkhaldy_hospitality."],
   ["What you send us", ["When you open a file: the name of your venue, country, city, your name, phone, email, the details of your project and the visit date you choose.", "When you create an account: your email, your name and a password. We cannot read your password.", "We use this information to study your file, contact you, organise the visit and let you follow your project."]],
   ["Payment", "Payment takes place on Revolut's own page. This site never sees or stores your card number."],
   ["What stays in your browser", ["Your language and your answer to the cookie notice.", "The draft of your project and, without an account, the projects you have composed.", "Your sign-in, if you have an account.", "These items are needed for the site to work, so they do not require your agreement. You can erase them in your browser settings."]],
@@ -10,7 +10,7 @@ en:[
   ["Your rights", "You can ask to see, correct or delete your data, or object to its use. In the European Union, you can also complain to your data protection authority (in France, the CNIL)."]
 ],
 fr:[
-  ["Qui sommes-nous", "Ce site est édité par ALK Hospitality & Development. Pour toute question sur vos données, écrivez-nous sur Instagram : @elkhaldy_hospitality."],
+  ["Qui sommes-nous", "Ce site est édité par Elkhaldy Hospitality. Pour toute question sur vos données, écrivez-nous sur Instagram : @elkhaldy_hospitality."],
   ["Ce que vous nous envoyez", ["Quand vous ouvrez un dossier : le nom de votre établissement, le pays, la ville, votre nom, votre téléphone, votre e-mail, les détails du projet et la date de visite choisie.", "Quand vous créez un compte : votre e-mail, votre nom et un mot de passe. Nous ne pouvons pas lire votre mot de passe.", "Ces informations servent à étudier votre dossier, vous contacter, organiser la visite et vous permettre de suivre votre projet."]],
   ["Paiement", "Le paiement se fait sur la page de Revolut. Ce site ne voit et n’enregistre jamais votre numéro de carte."],
   ["Ce qui reste dans votre navigateur", ["Votre langue et votre réponse au bandeau cookies.", "Le brouillon de votre projet et, sans compte, les projets que vous avez composés.", "Votre connexion, si vous avez un compte.", "Ces éléments sont nécessaires au fonctionnement du site et ne demandent donc pas votre accord. Vous pouvez les effacer dans les réglages de votre navigateur."]],
@@ -19,7 +19,7 @@ fr:[
   ["Vos droits", "Vous pouvez demander à voir, corriger ou supprimer vos données, ou vous opposer à leur utilisation. Dans l’Union européenne, vous pouvez aussi saisir votre autorité de protection des données (en France, la CNIL)."]
 ],
 ar:[
-  ["من نحن", "تدير هذا الموقع ALK للضيافة والتطوير. لأي سؤال عن بياناتك، راسلنا على إنستغرام: ‎@elkhaldy_hospitality"],
+  ["من نحن", "تدير هذا الموقع الخالدي للضيافة. لأي سؤال عن بياناتك، راسلنا على إنستغرام: ‎@elkhaldy_hospitality"],
   ["ما ترسله إلينا", ["عند فتح ملف: اسم المكان والدولة والمدينة واسمك وهاتفك وبريدك الإلكتروني وتفاصيل المشروع وموعد الزيارة الذي تختاره.", "عند إنشاء حساب: بريدك الإلكتروني واسمك وكلمة مرور. لا يمكننا قراءة كلمة مرورك.", "نستخدم هذه المعلومات لدراسة ملفك والتواصل معك وتنظيم الزيارة وتمكينك من متابعة مشروعك."]],
   ["الدفع", "يتم الدفع على صفحة Revolut نفسها. لا يرى هذا الموقع رقم بطاقتك ولا يحفظه أبدًا."],
   ["ما يبقى في متصفحك", ["لغتك وإجابتك عن إشعار ملفات تعريف الارتباط.", "مسودة مشروعك، والمشاريع التي صمّمتها إن لم يكن لديك حساب.", "تسجيل دخولك إن كان لديك حساب.", "هذه العناصر ضرورية لعمل الموقع، لذلك لا تتطلب موافقتك. يمكنك مسحها من إعدادات متصفحك."]],
