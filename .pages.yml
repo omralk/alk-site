@@ -119,6 +119,12 @@
           "label": "Espace client - clé publique Supabase (anon / publishable)",
           "type": "string",
           "description": "Clé publique uniquement. Ne jamais mettre la clé secrète (service_role)."
+        },
+        {
+          "name": "ga_id",
+          "label": "Google Analytics (facultatif)",
+          "type": "string",
+          "description": "Ex. G-XXXXXXXXXX. Vide = aucune mesure d'audience. Rempli = le bandeau cookies demande « Accepter » ou « Refuser » et rien n'est chargé avant l'accord."
         }
       ]
     },

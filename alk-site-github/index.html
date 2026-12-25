@@ -2,14 +2,31 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+S5cjrE2kA9WKYoBqOcm8PSjn1mZpTjpO5Uc7USBpj0=' https://cdn.jsdelivr.net/npm/three@0.170.0/ https://cdn.jsdelivr.net/npm/d3@7.9.0/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/ https://cdn.jsdelivr.net/npm/@supabase/ https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a08">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>ALK Hospitality</title>
+<title>Restaurant Consulting in Cairo and Europe | ALK Hospitality</title>
+<meta name="description" content="Restaurant consulting and signature catering by chef Mohammad Elkhaldy: concept, menu costing, team training and openings, in Egypt and in Europe.">
+<!-- the canonical address is set by site.js, because it depends on the language -->
+<link rel="alternate" hreflang="en" href="https://alk-hospitality.com/">
+<link rel="alternate" hreflang="fr" href="https://alk-hospitality.com/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://alk-hospitality.com/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://alk-hospitality.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALK Hospitality &amp; Development">
+<meta property="og:title" content="Restaurant Consulting in Cairo and Europe | ALK Hospitality">
+<meta property="og:description" content="Restaurant consulting and signature catering by chef Mohammad Elkhaldy: concept, menu costing, team training and openings, in Egypt and in Europe.">
+<meta property="og:url" content="https://alk-hospitality.com/">
+<meta property="og:image" content="https://alk-hospitality.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center;padding-block:40px 64px;min-height:calc(100vh - 72px)}
 .hero h1{font-size:clamp(44px,5vw,76px);font-weight:300;line-height:1}
@@ -111,6 +128,7 @@
   .diffs,.status{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://alk-hospitality.com/#organization", "name": "ALK Hospitality & Development", "alternateName": "ALK Hospitality", "url": "https://alk-hospitality.com/", "logo": "https://alk-hospitality.com/img/logo-512.png", "image": "https://alk-hospitality.com/img/share.jpg", "description": "Restaurant consulting and signature catering by chef Mohammad Elkhaldy: concept, menu costing, team training and openings, in Egypt and in Europe.", "areaServed": ["Egypt", "Europe"], "sameAs": ["https://www.instagram.com/elkhaldy_hospitality/", "https://www.instagram.com/mohammad_elkhaldy/", "https://www.instagram.com/chef_alk/"]}, {"@type": "WebSite", "@id": "https://alk-hospitality.com/#website", "url": "https://alk-hospitality.com/", "name": "ALK Hospitality", "inLanguage": ["en", "fr", "ar"], "publisher": {"@id": "https://alk-hospitality.com/#organization"}}]}</script>
 </head>
 <body>
 <header>
@@ -122,7 +140,7 @@
     <div class="menu" id="menu">
       <nav aria-label="Main"><a href="index.html" aria-current="page" data-t="navHome">Home</a><a href="map.html" data-t="navMap">Our map</a><a href="espace.html" data-t="navClient">Client area</a></nav>
       <div class="langs" id="langs" role="group" aria-label="Language / Langue / اللغة"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button><button type="button" data-l="ar" lang="ar" aria-pressed="false">عربي</button></div>
-      <a class="btn" href="projet.html" data-t="cta">Add your restaurant</a>
+      <a class="btn" href="projet.html" data-t="cta">Open your file</a>
     </div>
   </div>
 </header>
@@ -131,9 +149,9 @@
   <section class="hero" aria-labelledby="h1">
     <div>
       <p class="kicker" data-t="kicker">Chef Mohammad Elkhaldy</p>
-      <h1 id="h1" data-t="h1">Thirty years in kitchens. Now we work in yours.</h1>
-      <p data-t="lead">ALK Hospitality &amp; Development is the consulting house of chef Mohammad Elkhaldy.</p>
-      <div class="acts"><a class="btn" href="projet.html" data-t="cta">Add your restaurant</a><a class="btn ghost" href="#story" data-t="readStory">Read our story</a></div>
+      <h1 id="h1" data-t="h1">Thirty years at the stove. Now at the service of your house.</h1>
+      <p data-t="lead">ALK Hospitality &amp; Development is the house of chef Mohammad Elkhaldy. Consulting and signature catering for restaurants, hotels and private clients, in Egypt and in Europe.</p>
+      <div class="acts"><a class="btn" href="projet.html" data-t="cta">Open your file</a><a class="btn ghost" href="#story" data-t="readStory">Read our story</a></div>
     </div>
     <figure class="table" style="margin:0">
       <svg id="draw" viewBox="0 0 600 600" role="img" aria-labelledby="drawcap">
@@ -190,7 +208,7 @@
           <path d="M470,80 c-8,-10 8,-18 0,-30"/><path d="M490,82 c-8,-10 8,-18 0,-30"/>
         </g>
       </svg>
-      <figcaption class="vh" id="drawcap" data-t="drawNote"></figcaption>
+      <figcaption class="vh" id="drawcap" data-t="drawNote">Drawn by hand: zaatar and olive oil, olives, hummus, koshari, baladi bread, mint tea.</figcaption>
     </figure>
   </section>
 
@@ -199,13 +217,13 @@
   <section class="band who" aria-labelledby="h-who">
     <div class="split">
       <h2 id="h-who" data-t="whoTitle">Who we are</h2>
-      <p class="big" data-t="whoBody">A chef-led consulting house.</p>
+      <p class="big" data-t="whoBody">A house led by a chef. Thirty years of kitchens, openings, trained teams and cooking on television, from Damascus to Paris and Cairo. That experience is now at the service of your house.</p>
     </div>
     <div class="diffs" id="diffs"></div>
   </section>
 
   <section class="band split" id="story" aria-labelledby="h-story">
-    <div><h2 id="h-story" data-t="storyTitle">Our story</h2><p class="note" data-t="storyNote" style="margin-top:14px"></p></div>
+    <div><h2 id="h-story" data-t="storyTitle">Our story</h2><p class="note" data-t="storyNote" style="margin-top:14px">Story drawn from public profiles and interviews. To be confirmed by Mohammad Elkhaldy.</p></div>
     <ol class="story" id="storyList"></ol>
     <div class="frames" id="frames"></div>
   </section>
@@ -217,48 +235,17 @@
 
   <section class="band" aria-labelledby="h-join">
     <h2 id="h-join" data-t="joinTitle">Working with us</h2>
-    <p style="color:var(--muted);max-width:52ch;margin:14px 0 0" data-t="joinBody"></p>
+    <p style="color:var(--muted);max-width:52ch;margin:14px 0 0" data-t="joinBody">Every house we work with takes its place on our map. Its colour shows where the work stands.</p>
     <ol class="status" id="steps"></ol>
-    <div class="join-cta"><a class="btn" href="projet.html" data-t="cta">Add your restaurant</a><a class="btn ghost" href="map.html" data-t="seeMap">See the map</a></div>
+    <div class="join-cta"><a class="btn" href="projet.html" data-t="cta">Open your file</a><a class="btn ghost" href="map.html" data-t="seeMap">See the map</a></div>
   </section>
 </main>
 
-<footer><div class="wrap"><span data-t="foot"></span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
+<footer><div class="wrap"><span data-t="foot">ALK Hospitality &amp; Development · Consulting &amp; signature catering</span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
 
-<script src="site.js?v=3"></script>
-<script src="cfg-text.js?v=3"></script>
-<script>
-{
-// seeded scatter for zaatar specks, chickpeas and koshari
-let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const NS = "http://www.w3.org/2000/svg";
-const add = (g, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; };
-const scatter = (id, cx, cy, r, n, fn) => { const g = document.getElementById(id); for (let i = 0; i < n; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * r; fn(g, cx + Math.cos(a) * d, cy + Math.sin(a) * d, i); } };
-scatter("zaatar", 132, 132, 52, 46, (g, x, y, i) => { const a = rnd() * 6.283; add(g, "path", {d:`M${x.toFixed(1)},${y.toFixed(1)} l${(Math.cos(a)*4).toFixed(1)},${(Math.sin(a)*4).toFixed(1)}`, style:`--t:${(1.8 + i * .03).toFixed(2)}s;--dur:.4s`}); });
-scatter("chick", 300, 312, 90, 9, (g, x, y, i) => { if (Math.hypot(x - 300, y - 312) < 46) return; add(g, "circle", {cx:x.toFixed(1), cy:y.toFixed(1), r:7, style:`--t:${(3 + i * .1).toFixed(2)}s;--dur:.6s`}); add(g, "path", {class:"thin", d:`M${(x-3).toFixed(1)},${(y-2).toFixed(1)} c2,3 5,3 6,0`, style:`--t:${(3.2 + i * .1).toFixed(2)}s;--dur:.4s`}); });
-scatter("kosh", 470, 478, 50, 26, (g, x, y, i) => { const a = rnd() * 6.283; if (i % 3 === 0) add(g, "circle", {cx:x.toFixed(1), cy:y.toFixed(1), r:2.6, style:`--t:${(3 + i * .04).toFixed(2)}s;--dur:.3s`}); else add(g, "path", {d:`M${x.toFixed(1)},${y.toFixed(1)} q${(Math.cos(a)*6).toFixed(1)},${(Math.sin(a)*6-4).toFixed(1)} ${(Math.cos(a)*12).toFixed(1)},${(Math.sin(a)*12).toFixed(1)}`, style:`--t:${(2.8 + i * .04).toFixed(2)}s;--dur:.5s`}); });
-document.querySelectorAll("#lines path, #lines circle").forEach(e => e.setAttribute("pathLength", "1"));
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("draw").classList.add("anim");
-
-function render(){
-  const d = t();
-  $("diffs").innerHTML = d.diffs.map(x => `<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("");
-  /* story photographs come from content/gallery.json; they are laid out in rows of three */
-  $("frames").hidden = !GALLERY.length;
-  if (!$("frames").dataset.built) {
-    $("frames").innerHTML = GALLERY.map((g, i) => `<figure class="f${i % 3 + 1}" style="--r:${Math.floor(i / 3)}"><div class="ph"><img src="${esc(g.image)}" alt="" loading="lazy" decoding="async"></div></figure>`).join("");
-    $("frames").dataset.built = "1";
-  }
-  document.querySelectorAll("#frames img").forEach((im, n) => im.alt = GALLERY[n]["alt_" + LANG] || GALLERY[n].alt_en || "");
-  $("storyList").innerHTML = d.story.map(x => `<li><b>${esc(x[0])}</b><p>${esc(x[1])}</p></li>`).join("");
-  $("svc").innerHTML = d.svc.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("");
-  const cls = ["open", "progress", "done"];
-  const words = d.ticker.map(w => `<span>${esc(w)}<i></i></span>`).join("");
-  $("ticker").innerHTML = words;
-  $("steps").innerHTML = d.joinSteps.map((x, i) => `<li><h3><span class="mk ${cls[i]}" aria-hidden="true"></span>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("");
-}
-CONTENT.then(() => initLang(render));
-}
-</script>
+<script src="site.js?v=4"></script>
+<script src="cfg-text.js?v=4"></script>
+<script src="cookies.js?v=4"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>

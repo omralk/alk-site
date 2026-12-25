@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# old copy of the site
+Disallow: /alk-mise-a-jour/
+
+Sitemap: https://alk-hospitality.com/sitemap.xml

@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+S5cjrE2kA9WKYoBqOcm8PSjn1mZpTjpO5Uc7USBpj0=' https://cdn.jsdelivr.net/npm/three@0.170.0/ https://cdn.jsdelivr.net/npm/d3@7.9.0/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/ https://cdn.jsdelivr.net/npm/@supabase/ https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a08">
 <meta name="robots" content="noindex">
@@ -10,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 .intro{padding-block:44px 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -76,149 +78,39 @@
 
 <main class="wrap">
   <div class="intro">
-    <div><h1 id="title" data-t="acH1">Your client area</h1><p id="lead" data-t="acLead"></p></div>
+    <div><h1 id="title" data-t="acH1">Your client area</h1><p id="lead" data-t="acLead">Follow your files, see the sketch of your project and the chef's notes.</p></div>
     <div class="row" id="topActs" hidden><a class="btn" href="projet.html" data-t="newProject">Compose a new project</a><button class="btn ghost" type="button" id="logout" data-t="logout">Sign out</button></div>
   </div>
 
-  <p class="note" id="loading" data-t="loading" style="padding-bottom:96px"></p>
+  <p class="note" id="loading" data-t="loading" style="padding-bottom:96px">Loading…</p>
 
   <!-- sign in / create an account / forgotten password / new password -->
   <form class="auth" id="auth" hidden novalidate>
     <div class="tabs" id="tabs" role="group"><button type="button" data-m="in" aria-pressed="true" data-t="login">Sign in</button><button type="button" data-m="up" aria-pressed="false" data-t="signup">Create my account</button></div>
-    <label class="field" id="nameWrap" hidden><span data-t="fPerson"></span><input id="a-name" autocomplete="name"><em class="err" id="e-name"></em></label>
-    <label class="field" id="emailWrap"><span data-t="fEmail"></span><input id="a-email" type="email" autocomplete="email"><em class="err" id="e-email"></em></label>
-    <label class="field" id="passWrap"><span id="passLabel" data-t="fPassword"></span><input id="a-pass" type="password" autocomplete="current-password"><em class="err" id="e-pass"></em></label>
-    <div class="row"><button class="btn" type="submit" id="authBtn"></button><button class="linkbtn" type="button" id="forgot" data-t="forgot"></button></div>
+    <label class="field" id="nameWrap" hidden><span data-t="fPerson">Your name</span><input id="a-name" autocomplete="name"><em class="err" id="e-name"></em></label>
+    <label class="field" id="emailWrap"><span data-t="fEmail">Email</span><input id="a-email" type="email" autocomplete="email"><em class="err" id="e-email"></em></label>
+    <label class="field" id="passWrap"><span id="passLabel" data-t="fPassword">Password (at least 8 characters)</span><input id="a-pass" type="password" autocomplete="current-password"><em class="err" id="e-pass"></em></label>
+    <div class="row"><button class="btn" type="submit" id="authBtn"></button><button class="linkbtn" type="button" id="forgot" data-t="forgot">Forgot your password?</button></div>
     <p class="okmsg" id="authMsg" role="status"></p>
   </form>
 
-  <p class="note" id="demo" data-t="acDemo" hidden style="margin:0 0 22px;color:var(--red-ink)"></p>
+  <p class="note" id="demo" data-t="acDemo" hidden style="margin:0 0 22px;color:var(--red-ink)">Client accounts are not switched on yet: your projects are kept in this browser only.</p>
 
   <div class="dash" id="dash" hidden>
-    <section><h2 style="font-size:30px;margin-bottom:16px" data-t="myProjects"></h2><ul class="plist" id="plist"></ul><p class="note" id="none" data-t="noProjects" hidden></p></section>
+    <section><h2 style="font-size:30px;margin-bottom:16px" data-t="myProjects">Your projects</h2><ul class="plist" id="plist"></ul><p class="note" id="none" data-t="noProjects" hidden>No project yet.</p></section>
     <section class="detail" id="detail" hidden>
-      <div class="stage3d" id="stage3d"><p class="nogl" id="noGl" data-t="noGl" hidden></p><div class="views" id="views"><button type="button" data-v="3d" aria-pressed="true" data-t="view3d"></button><button type="button" data-v="plan" aria-pressed="false" data-t="viewPlan"></button></div></div>
+      <div class="stage3d" id="stage3d"><p class="nogl" id="noGl" data-t="noGl" hidden>The 3D sketch cannot be shown on this device. Your figures below are still calculated.</p><div class="views" id="views"><button type="button" data-v="3d" aria-pressed="true" data-t="view3d">3D</button><button type="button" data-v="plan" aria-pressed="false" data-t="viewPlan">Plan</button></div></div>
       <div class="dbody" id="dbody"></div>
     </section>
   </div>
 </main>
 
-<footer><div class="wrap"><span data-t="foot"></span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
+<footer><div class="wrap"><span data-t="foot">ALK Hospitality &amp; Development · Consulting &amp; signature catering</span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
 
-<script src="site.js?v=3"></script>
-<script src="cfg-text.js?v=3"></script>
-<script src="plan.js?v=3"></script>
-<script type="module">
-await CONTENT;
-const FLOW = ["pending", "paid", "visit", "progress", "done"];
-let client = null, session = null, projects = [], cur = 0, viewer = null, mode = "in", recovering = false;
-
-async function getViewer(){
-  if (viewer !== null) return viewer;
-  try { const m = await import("./alk3d.js?v=3"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
-  return viewer;
-}
-document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
-
-/* ---------- sign in ---------- */
-function setMode(m){
-  mode = m; const d = t();
-  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
-  $("tabs").hidden = m === "reset" || m === "new";
-  $("nameWrap").hidden = m !== "up"; $("emailWrap").hidden = m === "new"; $("passWrap").hidden = m === "reset";
-  $("forgot").hidden = m !== "in";
-  $("passLabel").textContent = m === "new" ? d.newPass : d.fPassword;
-  $("a-pass").autocomplete = m === "in" ? "current-password" : "new-password";
-  $("authBtn").textContent = {in:d.login, up:d.signup, reset:d.forgot.replace(/\s*\?$/, ""), new:d.savePass}[m];
-  ["name", "email", "pass"].forEach(k => $("e-" + k).textContent = "");
-}
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { $("authMsg").textContent = ""; setMode(b.dataset.m); });
-$("forgot").onclick = () => { $("authMsg").textContent = ""; setMode("reset"); $("a-email").focus(); };
-$("auth").addEventListener("submit", async e => {
-  e.preventDefault(); const d = t(), email = $("a-email").value.trim(), password = $("a-pass").value, name = $("a-name").value.trim();
-  let bad = false; const err = (k, m) => { $("e-" + k).textContent = m; if (!bad) $("a-" + k).focus(); bad = true; };
-  ["name", "email", "pass"].forEach(k => $("e-" + k).textContent = "");
-  if (mode === "up" && name.length < 2) err("name", d.eReq);
-  if (mode !== "new" && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) err("email", d.eEmail);
-  if (mode !== "reset" && password.length < (mode === "in" ? 1 : 8)) err("pass", mode === "in" ? d.eReq : d.ePassword);
-  if (bad) return;
-  const btn = $("authBtn"), lab = btn.textContent; btn.disabled = true; btn.textContent = d.sending; $("authMsg").textContent = "";
-  try {
-    if (mode === "in") { const r = await client.auth.signInWithPassword({email, password}); if (r.error) return err("pass", d.eAuth); }
-    else if (mode === "up") {
-      const r = await client.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:location.href.split("#")[0]}});
-      if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", r.error.message);
-      if (!r.data.session) $("authMsg").textContent = d.eConfirm;
-    } else if (mode === "reset") { await client.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); $("authMsg").textContent = d.resetSent; }
-    else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", r.error.message); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
-  } catch (x) { $("authMsg").textContent = d.eSend; }
-  finally { btn.disabled = false; btn.textContent = lab; }
-});
-$("logout").onclick = async () => { if (client) await client.auth.signOut(); session = null; projects = []; show(); };
-
-/* ---------- projects ---------- */
-async function load(){
-  if (!client || !session) { projects = localProjects().map(p => ({...p, local:true})).reverse(); return; }
-  /* projects composed before signing in are added to the account now */
-  const mine = localProjects(), email = session.user.email.toLowerCase(), keep = [];
-  for (const p of mine) {
-    if (String(p.email || "").toLowerCase() !== email) { keep.push(p); continue; }
-    const {error} = await client.from("projects").insert({ref:p.ref, venue:p.venue, country:p.country, city:p.cityName, person:p.person, phone:p.phone, email, config:PLAN.clean(p.cfg), total:p.total, visit_date:p.date || null, visit_slot:p.slot || null});
-    if (error && !/duplicate/i.test(error.message)) keep.push(p);
-  }
-  saveLocal(keep);
-  const {data, error} = await client.from("projects").select("*").order("created_at", {ascending:false});
-  projects = error ? [] : data.map(r => ({ref:r.ref, venue:r.venue, country:r.country, cityName:r.city, person:r.person, phone:r.phone, email:r.email, cfg:PLAN.clean(r.config), total:+r.total, status:r.status, note:r.chef_note, date:r.visit_date, slot:r.visit_slot, created:r.created_at}));
-}
-const fmtDate = s => { try { return new Intl.DateTimeFormat(LANG === "ar" ? "ar-EG" : LANG, {dateStyle:"long"}).format(new Date(s)); } catch (e) { return s; } };
-function renderList(){
-  const d = t();
-  $("plist").innerHTML = projects.map((p, i) => `<li><button type="button" data-i="${i}" aria-current="${i === cur}"><b>${esc(p.venue)}</b><small><span class="badge ${esc(p.status || "pending")}">${esc(d.status[p.status] || d.status.pending)}</span></small><small>${esc(d.typeNames[p.cfg.type])} · ${esc(p.ref)}</small></button></li>`).join("");
-  $("plist").querySelectorAll("button").forEach(b => b.onclick = () => { cur = +b.dataset.i; renderList(); renderDetail(); });
-  $("none").hidden = projects.length > 0; $("detail").hidden = !projects.length;
-}
-async function renderDetail(){
-  const p = projects[cur]; if (!p) return;
-  const d = t(), c = p.cfg, L = PLAN.layout(c), st = p.status || "pending", k = FLOW.indexOf(st);
-  const v = await getViewer(); if (v) v.update(L);
-  const rows = [[d.c1, d.typeNames[c.type]], [d.qSpace, d.recapSpace(c.length, c.width, L.area) + (c.terrace ? ` + ${d.fTerrace.toLowerCase()} ${L.terraceArea} m²` : "")],
-    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], [d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed],
-    [d.c3, c.services.map(s => d.services[s][0]).join(", ") || "—"], [d.total, money(p.total)], ...(p.date ? [[d.c6, d.at(p.date, p.slot)]] : [])];
-  const link = st === "pending" ? payLink(p.total) : "";
-  $("dbody").innerHTML = `<span class="badge ${esc(st)}">${esc(d.status[st] || "")}</span>
-    <h2 style="margin-top:10px">${esc(p.venue)}</h2>
-    <p class="note" style="margin:6px 0 0">${esc(p.ref)}${p.created ? " · " + esc(d.createdOn(fmtDate(p.created))) : ""}${p.local ? " · " + esc(d.acLocal) : ""}</p>
-    ${st === "cancelled" ? "" : `<ol class="timeline">${FLOW.map((s, i) => `<li class="${i === k ? "on" : i < k ? "past" : ""}">${esc(d.status[s])}</li>`).join("")}</ol>`}
-    ${p.note ? `<div class="chef"><p>${esc(d.chefNote)}</p><p>${esc(p.note)}</p></div>` : ""}
-    <ul class="recap">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul>
-    ${link ? `<div class="row"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${esc(d.payNow)}</a><span class="note">${esc(d.payMethods)}</span></div>` : ""}`;
-}
-
-async function show(){
-  const d = t();
-  $("loading").hidden = true;
-  const accounts = !!client, inside = !accounts || (session && !recovering);
-  $("demo").hidden = accounts;
-  $("auth").hidden = inside;
-  $("dash").hidden = !inside; $("topActs").hidden = !inside; $("logout").hidden = !session;
-  if (!inside) { setMode(recovering ? "new" : mode === "new" ? "in" : mode); $("title").textContent = d.acH1; return; }
-  const name = session && session.user.user_metadata && session.user.user_metadata.name;
-  $("title").textContent = name ? d.hello(name) : d.acH1;
-  await load(); if (cur >= projects.length) cur = 0;
-  renderList(); renderDetail();
-}
-function render(){ setMode(mode); if (!$("dash").hidden) { const p = session && session.user.user_metadata && session.user.user_metadata.name; $("title").textContent = p ? t().hello(p) : t().acH1; renderList(); renderDetail(); } }
-initLang(render);
-try { client = await sb(); } catch (e) { client = null; }
-if (client) {
-  session = (await client.auth.getSession()).data.session;
-  client.auth.onAuthStateChange((ev, s) => {
-    const was = session && session.user.id; session = s;
-    if (ev === "PASSWORD_RECOVERY") { recovering = true; show(); }
-    else if ((s && s.user.id) !== was) show();
-  });
-}
-show();
-</script>
+<script src="site.js?v=4"></script>
+<script src="cfg-text.js?v=4"></script>
+<script src="plan.js?v=4"></script>
+<script src="cookies.js?v=4"></script>
+<script type="module" src="espace.js?v=4"></script>
 </body>
 </html>

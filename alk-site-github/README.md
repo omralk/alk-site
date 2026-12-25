@@ -46,3 +46,12 @@ Les textes du site (titres, histoire, services) sont dans `site.js` (objet `T`, 
 - `content/` : contenu modifiable depuis l'admin. `img/` : photos.
 - `.pages.yml` : configuration de l'admin. `CNAME` : nom de domaine (alk-hospitality.com).
 - `.nojekyll` : indique à GitHub Pages de publier les fichiers tels quels.
+
+## Référencement, cookies et sécurité
+
+- `sitemap.xml` et `robots.txt` : à déclarer dans Google Search Console. Ajoute chaque nouvelle page au sitemap et à l'objet `SEO` de `site.js` (titre et description par langue).
+- Chaque langue a son adresse : `?lang=fr`, `?lang=ar`, rien pour l'anglais.
+- `cookies.js` : bandeau et liens du pied de page. Sans Google Analytics, il informe seulement. Avec un identifiant Google Analytics (Réglages), il demande l'accord avant de charger quoi que ce soit.
+- `privacy.html` et `privacy.js` : page de confidentialité en 3 langues.
+- Chaque page contient une politique de sécurité (`Content-Security-Policy`) : pas de script écrit dans la page, et tout nouveau service externe doit y être ajouté, sinon le navigateur le bloque.
+- `home.js`, `map.js`, `projet.js`, `espace.js` : le code de chaque page.

@@ -6,6 +6,8 @@ const SETTINGS = {
   FORM_ENDPOINT: "", REVOLUT_PAYMENT_LINK: "", CALENDAR_LINK: "",
   /* client accounts (Supabase): project address and public "anon" key. Empty = no accounts, projects stay in the browser */
   SUPABASE_URL: "", SUPABASE_KEY: "",
+  /* Google Analytics (G-XXXXXXX). Empty = no audience measurement, no tracking cookie */
+  GA_ID: "",
   /* price of a file = base price of the project type + each service chosen, in US dollars */
   PRICES: {types:{restaurant:1000, cafe:1000, hotel:1000, lounge:1000, cloud:1000, catering:1000}, services:{concept:0, menu:0, kitchen:0, experience:0, team:0, opening:0}},
   INSTAGRAM: "https://www.instagram.com/mohammad_elkhaldy/",
@@ -33,6 +35,7 @@ const CONTENT = Promise.allSettled([getJSON("content/settings.json"), getJSON("c
     SETTINGS.CALENDAR_LINK = safeUrl(st.value.calendar_link);
     SETTINGS.SUPABASE_URL = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(String(st.value.supabase_url || "").trim()) ? String(st.value.supabase_url).trim().replace(/\/$/, "") : "";
     SETTINGS.SUPABASE_KEY = /^[\w.-]{20,}$/.test(String(st.value.supabase_anon_key || "").trim()) ? String(st.value.supabase_anon_key).trim() : "";
+    SETTINGS.GA_ID = /^G-[A-Z0-9]{4,20}$/.test(String(st.value.ga_id || "").trim()) ? String(st.value.ga_id).trim() : "";
     const n = v => v === "" || v == null || isNaN(+v) || +v < 0 ? null : +v;
     for (const k in SETTINGS.PRICES.types) { const v = n(st.value["price_" + k]); if (v !== null) SETTINGS.PRICES.types[k] = v; }
     for (const k in SETTINGS.PRICES.services) { const v = n(st.value["extra_" + k]); if (v !== null) SETTINGS.PRICES.services[k] = v; }
@@ -234,9 +237,45 @@ ar:{
   showMine:"اعرضه على الخريطة"
 }};
 
+/* search engines: title and description of each page; every language has its own address (?lang=fr, ?lang=ar) */
+const SITE = "https://alk-hospitality.com/";
+const SEO = {
+  index:{
+    en:["Restaurant Consulting in Cairo and Europe | ALK Hospitality", "Restaurant consulting and signature catering by chef Mohammad Elkhaldy: concept, menu costing, team training and openings, in Egypt and in Europe."],
+    fr:["Conseil en restauration, Le Caire et Europe | ALK Hospitality", "Conseil en restauration et traiteur signature par le chef Mohammad Elkhaldy : concept, carte et coûts, formation et ouvertures, en Égypte et en Europe."],
+    ar:["استشارات المطاعم في القاهرة وأوروبا | ALK Hospitality", "استشارات للمطاعم والفنادق وضيافة بتوقيع الشيف محمد الخالدي: المفهوم، القائمة والتكاليف، تدريب الفريق والافتتاحات، في مصر وأوروبا."]
+  },
+  map:{
+    en:["Restaurants We Work With: Egypt and France | ALK Hospitality", "See on the map the restaurants and houses ALK Hospitality & Development works with, in Greater Cairo and in the Paris area."],
+    fr:["Restaurants accompagnés, Égypte et France | ALK Hospitality", "Découvrez sur la carte les restaurants et maisons avec lesquels ALK Hospitality & Development travaille, au Caire et en région parisienne."],
+    ar:["مطاعم نعمل معها في مصر وفرنسا | ALK Hospitality", "شاهد على الخريطة المطاعم والبيوت التي تعمل معها ALK للضيافة والتطوير، في القاهرة الكبرى ومنطقة باريس."]
+  },
+  projet:{
+    en:["Plan Your Restaurant Project in 3D | ALK Hospitality", "Enter the size of your space, see a first 3D sketch of your restaurant, café or hotel, choose your services and open your file with ALK Hospitality."],
+    fr:["Votre projet de restaurant en 3D | ALK Hospitality", "Indiquez les dimensions de votre espace, voyez une première esquisse 3D de votre restaurant, café ou hôtel, choisissez vos services et ouvrez votre dossier."],
+    ar:["صمّم مشروع مطعمك ثلاثي الأبعاد | ALK Hospitality", "أدخل مقاسات مساحتك، وشاهد تصوّرًا أوليًا ثلاثي الأبعاد لمطعمك أو مقهاك أو فندقك، واختر الخدمات وافتح ملفك مع ALK."]
+  },
+  privacy:{
+    en:["Privacy and Cookies | ALK Hospitality", "What data the ALK Hospitality & Development website uses, why, which services receive it, and how to use your rights."],
+    fr:["Confidentialité et cookies | ALK Hospitality", "Quelles données utilise le site ALK Hospitality & Development, pourquoi, quels services les reçoivent et comment exercer vos droits."],
+    ar:["الخصوصية وملفات تعريف الارتباط | ALK Hospitality", "ما البيانات التي يستخدمها موقع ALK للضيافة والتطوير، ولماذا، ومن يستلمها، وكيف تمارس حقوقك."]
+  }
+};
+const PAGE = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+function applySeo(){
+  const s = SEO[PAGE]; if (!s) return;
+  document.title = s[LANG][0];
+  document.querySelector('meta[name="description"]').content = s[LANG][1];
+  let c = document.querySelector('link[rel="canonical"]');
+  if (!c) { c = document.createElement("link"); c.rel = "canonical"; document.head.append(c); }
+  c.href = SITE + (PAGE === "index" ? "" : PAGE + ".html") + (LANG === "en" ? "" : "?lang=" + LANG);
+}
+
 const LANGS = ["en", "fr", "ar"];
 let LANG = "en";
 try { const s = localStorage.getItem("alk-lang"); if (LANGS.includes(s)) LANG = s; } catch (e) {}
+/* a language in the address wins over the saved one */
+{ const q = new URLSearchParams(location.search).get("lang"); if (LANGS.includes(q)) { LANG = q; try { localStorage.setItem("alk-lang", q); } catch (e) {} } }
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const t = () => T[LANG];
@@ -245,6 +284,7 @@ function applyText(){
   const d = t();
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  applySeo();
   document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll("[data-geo]").forEach(el => el.textContent = d.geo[el.dataset.geo]);
   document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
@@ -288,6 +328,7 @@ function initLang(render){
     if (b.dataset.l === LANG) return;
     LANG = b.dataset.l;
     try { localStorage.setItem("alk-lang", LANG); } catch (e) {}
+    { const u = new URL(location.href); LANG === "en" ? u.searchParams.delete("lang") : u.searchParams.set("lang", LANG); history.replaceState(history.state, "", u); }
     applyText(); render(); storyLine();
   }));
   applyText(); render(); initMotion(); storyLine(); frames(); initMenu();
