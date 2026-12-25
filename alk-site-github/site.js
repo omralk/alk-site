@@ -1,4 +1,4 @@
-/* ALK Hospitality & Development: shared text (EN / FR / AR) and helpers.
+/* Elkhaldy Hospitality: shared text (EN / FR / AR) and helpers.
    Everything the owner edits lives in content/ and is edited from Pages CMS (app.pagescms.org):
    content/settings.json (form, Revolut payment link, calendar), content/places.json (map), content/gallery.json (story photos).
    The join flow stays in demo mode until BOTH the form endpoint and the Revolut payment link are set. */
@@ -71,25 +71,7 @@ en:{
   menu:"Menu",menuClose:"Close",
   kicker:"Chef Mohammad Elkhaldy",
   navHome:"Home",navMap:"Our map",cta:"Open your file",
-  foot:"ALK Hospitality & Development · Consulting & signature catering",
-  /* home */
-  h1:"Thirty years at the stove. Now at the service of your house.",
-  lead:"ALK Hospitality & Development is the house of chef Mohammad Elkhaldy. Consulting and signature catering for restaurants, hotels and private clients, in Egypt and in Europe.",
-  readStory:"Read our story",drawNote:"Drawn by hand: zaatar and olive oil, olives, hummus, koshari, baladi bread, mint tea.",
-  whoTitle:"Who we are",
-  whoBody:"A house led by a chef. Thirty years of kitchens, openings, trained teams and cooking on television, from Damascus to Paris and Cairo. That experience is now at the service of your house.",
-  diffs:[["The kitchen first", "Every recommendation comes from the kitchen. It has to hold in the middle of service, not only on paper."], ["The guest's mind", "Why a guest chooses a dish, a table, a house, and what makes them come back."], ["Food as art", "A plate is a canvas, a drink can be a moment of theatre. We design what guests remember and talk about."]],
-  storyTitle:"Our story",
-  photos:["Chef Mohammad Elkhaldy standing under a single studio light","A white plate printed with two open hands","Steam rising from a jar of cherry tomatoes"],
-  story:[["Damascus · 1996", "At sixteen, Mohammad Elkhaldy walks into a kitchen for the first time. He never leaves it."], ["Syria, Lebanon, Egypt, the Emirates", "Twenty years in the kitchens of the region, and cooking shows on Syrian television, for home cooks and professionals alike."], ["France · 2015", "War forces him to leave Syria. He starts again in France and cooks with the Refugee Food Festival."], ["Cancale · 2018", "With chef Olivier Rœllinger he creates a zaatar blend, still sold today by Épices Rœllinger."], ["Cairo", "He co-founds Jouri, Les Secrets and 80%, and advises restaurants on concept, menu and the psychology of the guest."], ["Today", "ALK Hospitality & Development carries this experience to restaurants, hotels and private tables, in Egypt and in Europe."]],
-  storyNote:"Story drawn from public profiles and interviews. To be confirmed by Mohammad Elkhaldy.",
-  svcTitle:"What we do",
-  svc:[["Concept and positioning", "Who the house is for, what it promises, and how that promise reads in the room, the menu and the prices."], ["Menu and costing", "A menu that reads clearly, is costed dish by dish, and showcases what the kitchen does best."], ["Guest experience", "From the door to the bill: the welcome, the pace at the table, the details guests carry home."], ["Operations and team", "Routines, roles and training, so the standard holds on the busiest night, not only on opening day."], ["Openings and development", "From the first plan to opening week, then the houses that follow."], ["Signature catering", "Conceptual and corporate catering, weddings and chef's tables, designed and signed by Mohammad Elkhaldy."]],
-  joinTitle:"Working with us",
-  joinBody:"Every house we work with takes its place on our map. Its colour shows where the work stands.",
-  joinSteps:[["File opened", "You open your file. Chef Mohammad Elkhaldy studies it personally, and your house appears on the map."], ["Visit and project", "We come to see your house in service. The project begins from what we observe."], ["Completed", "The work is delivered. Your house joins our completed projects."]],
-  seeMap:"See the map",
-  ticker:["Cairo", "Paris", "London", "Edinburgh", "Berlin", "Damascus"],
+  foot:"Elkhaldy Hospitality · Concept creation, culinary consulting, operations",cities2:"Paris / Cairo",
   /* statuses */
   st:{done:"Completed",progress:"Project in progress",open:"File opened",own:"Our own houses",tbc:"Status to confirm"},
   types:{restaurant:"Restaurant",bistro:"Bistro",boat:"Restaurant on a Nile boat",residence:"Luxury residence",hotel:"Hotel restaurant",cafe:"Café",own:"Founded by Mohammad Elkhaldy"},
@@ -130,25 +112,7 @@ fr:{
   menu:"Menu",menuClose:"Fermer",
   kicker:"Chef Mohammad Elkhaldy",
   navHome:"Accueil",navMap:"Notre carte",cta:"Ouvrir votre dossier",
-  foot:"ALK Hospitality & Development · Conseil & traiteur signature",
-  /* home */
-  h1:"Trente ans aux fourneaux. Désormais au service de votre maison.",
-  lead:"ALK Hospitality & Development est la maison du chef Mohammad Elkhaldy. Conseil et traiteur signature pour les restaurants, les hôtels et les clients privés, en Égypte et en Europe.",
-  readStory:"Lire notre histoire",drawNote:"Dessiné à la main : zaatar et huile d’olive, olives, houmous, koshari, pain baladi, thé à la menthe.",
-  whoTitle:"Qui sommes-nous",
-  whoBody:"Une maison menée par un chef. Trente ans de cuisines, d’ouvertures, d’équipes formées et d’émissions culinaires, de Damas à Paris et au Caire. Cette expérience est aujourd’hui au service de votre maison.",
-  diffs:[["La cuisine d’abord", "Chaque recommandation naît en cuisine. Elle doit tenir en plein service, pas seulement sur le papier."], ["L’esprit du client", "Pourquoi un client choisit un plat, une table, une maison, et ce qui le fait revenir."], ["L’assiette comme un art", "Une assiette est une toile, un verre peut devenir un moment de théâtre. Nous concevons ce dont vos clients se souviennent et parlent."]],
-  storyTitle:"Notre histoire",
-  photos:["Le chef Mohammad Elkhaldy debout sous une seule lumière de studio","Une assiette blanche imprimée de deux mains ouvertes","De la vapeur s’échappe d’un bocal de tomates cerises"],
-  story:[["Damas · 1996", "À seize ans, Mohammad Elkhaldy entre pour la première fois dans une cuisine. Il ne la quittera plus."], ["Syrie, Liban, Égypte, Émirats", "Vingt ans dans les cuisines de la région, et des émissions culinaires à la télévision syrienne, pour les amateurs comme pour les professionnels."], ["France · 2015", "La guerre l’oblige à quitter la Syrie. Il repart de zéro en France et cuisine avec le Refugee Food Festival."], ["Cancale · 2018", "Avec le chef Olivier Rœllinger, il crée un mélange de zaatar, toujours vendu aujourd’hui par Épices Rœllinger."], ["Le Caire", "Il cofonde Jouri, Les Secrets et 80 %, et conseille des restaurants sur le concept, la carte et la psychologie du client."], ["Aujourd’hui", "ALK Hospitality & Development met cette expérience au service des restaurants, des hôtels et des tables privées, en Égypte et en Europe."]],
-  storyNote:"Histoire tirée de profils publics et d’entretiens. À confirmer par Mohammad Elkhaldy.",
-  svcTitle:"Ce que nous faisons",
-  svc:[["Concept et positionnement", "À qui s’adresse la maison, ce qu’elle promet, et comment cette promesse se lit dans la salle, la carte et les prix."], ["Carte et coûts", "Une carte claire, chiffrée plat par plat, qui met en valeur ce que la cuisine fait de mieux."], ["Expérience client", "De la porte à l’addition : l’accueil, le rythme à table, les détails que l’on emporte avec soi."], ["Organisation et équipe", "Des routines, des rôles et de la formation, pour que le niveau tienne les soirs de grande affluence, pas seulement le jour de l’ouverture."], ["Ouvertures et développement", "Du premier plan à la semaine d’ouverture, puis les maisons qui suivent."], ["Traiteur signature", "Traiteur conceptuel et d’entreprise, mariages et tables du chef, imaginés et signés par Mohammad Elkhaldy."]],
-  joinTitle:"Travailler avec nous",
-  joinBody:"Chaque maison avec laquelle nous travaillons prend place sur notre carte. Sa couleur indique où en est le travail.",
-  joinSteps:[["Dossier ouvert", "Vous ouvrez votre dossier. Le chef Mohammad Elkhaldy l’étudie personnellement, et votre maison apparaît sur la carte."], ["Visite et projet", "Nous venons voir votre maison en plein service. Le projet commence à partir de ce que nous observons."], ["Réalisé", "Le travail est livré. Votre maison rejoint nos réalisations."]],
-  seeMap:"Voir la carte",
-  ticker:["Le Caire", "Paris", "Londres", "Édimbourg", "Berlin", "Damas"],
+  foot:"Elkhaldy Hospitality · Création de concepts, conseil culinaire, opérations",cities2:"Paris / Le Caire",
   /* statuses */
   st:{done:"Terminé",progress:"Projet en cours",open:"Dossier ouvert",own:"Nos maisons",tbc:"Statut à confirmer"},
   types:{restaurant:"Restaurant",bistro:"Bistrot",boat:"Restaurant sur un bateau du Nil",residence:"Résidence de luxe",hotel:"Restaurant d’hôtel",cafe:"Café",own:"Fondé par Mohammad Elkhaldy"},
@@ -189,24 +153,7 @@ ar:{
   menu:"القائمة",menuClose:"إغلاق",
   kicker:"الشيف محمد الخالدي",
   navHome:"الرئيسية",navMap:"خريطتنا",cta:"افتح ملفك",
-  foot:"ALK للضيافة والتطوير · استشارات وضيافة بتوقيع الشيف",
-  h1:"ثلاثون عامًا أمام المواقد. والآن في خدمة بيتك.",
-  lead:"ALK للضيافة والتطوير هي دار الشيف محمد الخالدي: استشارات وخدمات ضيافة بتوقيعه للمطاعم والفنادق والعملاء الخاصين، في مصر وأوروبا.",
-  readStory:"اقرأ قصتنا",drawNote:"مرسومة باليد: زعتر وزيت زيتون، زيتون، حمّص، كشري، عيش بلدي، شاي بالنعناع.",
-  whoTitle:"من نحن",
-  whoBody:"دار يقودها شيف. ثلاثون عامًا من المطابخ والافتتاحات والفرق المدرَّبة وبرامج الطبخ التلفزيونية، من دمشق إلى باريس والقاهرة. هذه الخبرة اليوم في خدمة بيتك.",
-  diffs:[["المطبخ أولًا", "كل توصية تولد في المطبخ، ويجب أن تصمد في ذروة الخدمة لا على الورق فقط."], ["عقل الضيف", "لماذا يختار الضيف طبقًا وطاولة ومكانًا، وما الذي يعيده إليه."], ["الطعام فنًّا", "الطبق لوحة، والمشروب قد يصبح لحظة مسرحية. نصمّم ما يتذكره ضيوفك ويتحدثون عنه."]],
-  storyTitle:"قصتنا",
-  photos:["الشيف محمد الخالدي واقفًا تحت ضوء واحد في الاستوديو","طبق أبيض مطبوع عليه يدان مفتوحتان","بخار يتصاعد من برطمان طماطم كرزية"],
-  story:[["دمشق · 1996", "في السادسة عشرة يدخل محمد الخالدي المطبخ لأول مرة، ولن يغادره بعدها."], ["سوريا، لبنان، مصر، الإمارات", "عشرون عامًا في مطابخ المنطقة، وبرامج طبخ على التلفزيون السوري للهواة والمحترفين."], ["فرنسا · 2015", "تجبره الحرب على مغادرة سوريا. يبدأ من جديد في فرنسا ويطبخ مع مهرجان Refugee Food Festival."], ["كانكال · 2018", "مع الشيف أوليفييه رولينجر يبتكر خلطة زعتر ما زالت تُباع حتى اليوم لدى Épices Rœllinger."], ["القاهرة", "يشارك في تأسيس جوري وLes Secrets و80%، ويقدّم الاستشارات للمطاعم في المفهوم والقائمة وسيكولوجية الضيف."], ["اليوم", "تحمل ALK للضيافة والتطوير هذه الخبرة إلى المطاعم والفنادق والموائد الخاصة، في مصر وأوروبا."]],
-  storyNote:"القصة مأخوذة من ملفات ومقابلات منشورة. بانتظار تأكيد محمد الخالدي.",
-  svcTitle:"ما نقدمه",
-  svc:[["المفهوم والتموضع", "لمن هذا البيت، وبماذا يَعِد، وكيف يظهر هذا الوعد في القاعة والقائمة والأسعار."], ["القائمة والتكاليف", "قائمة واضحة، محسوبة التكلفة طبقًا بطبق، تُبرز أفضل ما يتقنه المطبخ."], ["تجربة الضيف", "من الباب حتى الفاتورة: الاستقبال، وإيقاع الطاولة، والتفاصيل التي يحملها الضيف معه."], ["التشغيل والفريق", "إجراءات وأدوار وتدريب، ليبقى المستوى ثابتًا في أكثر الليالي ازدحامًا، لا في يوم الافتتاح فقط."], ["الافتتاحات والتطوير", "من المخطط الأول حتى أسبوع الافتتاح، ثم البيوت التي تليه."], ["ضيافة بتوقيع الشيف", "ضيافة مفاهيمية وللشركات، وحفلات زفاف وموائد الشيف، من تصميم محمد الخالدي وتوقيعه."]],
-  joinTitle:"العمل معنا",
-  joinBody:"كل بيت نعمل معه يأخذ مكانه على خريطتنا، ولونه يبيّن أين وصل العمل.",
-  joinSteps:[["ملف مفتوح", "تفتح ملفك، فيدرسه الشيف محمد الخالدي شخصيًا، ويظهر بيتك على الخريطة."], ["الزيارة والمشروع", "نأتي لرؤية بيتك أثناء الخدمة، ويبدأ المشروع مما نلاحظه."], ["مُنجَز", "يُسلَّم العمل، وينضم بيتك إلى مشاريعنا المنجزة."]],
-  seeMap:"شاهد الخريطة",
-  ticker:["القاهرة", "باريس", "لندن", "إدنبرة", "برلين", "دمشق"],
+  foot:"الخالدي للضيافة · ابتكار المفاهيم واستشارات الطهي والتشغيل",cities2:"باريس / القاهرة",
   st:{done:"مكتمل",progress:"مشروع قيد التنفيذ",open:"ملف مفتوح",own:"بيوتنا الخاصة",tbc:"الحالة بانتظار التأكيد"},
   types:{restaurant:"مطعم",bistro:"بيسترو",boat:"مطعم على مركب نيلي",residence:"شقق فندقية فاخرة",hotel:"فندق ومطعم",cafe:"مقهى",own:"أسسها محمد الخالدي"},
   areas:{zamalek:"الزمالك، القاهرة",zayed:"الشيخ زايد، الجيزة",katameya:"القطامية، القاهرة الجديدة",nasr:"مدينة نصر، القاهرة",heliopolis:"مصر الجديدة، القاهرة",dokki:"الدقي، الجيزة",almaza:"ألماظة، مصر الجديدة",paris:"منطقة باريس، فرنسا"},
@@ -242,27 +189,27 @@ ar:{
 }};
 
 /* search engines: title and description of each page; every language has its own address (?lang=fr, ?lang=ar) */
-const SITE = "https://alk-hospitality.com/";
+const SITE = "https://elk-hospitality.com/";
 const SEO = {
   index:{
-    en:["Restaurant Consulting in Cairo and Europe | ALK Hospitality", "Restaurant consulting and signature catering by chef Mohammad Elkhaldy: concept, menu costing, team training and openings, in Egypt and in Europe."],
-    fr:["Conseil en restauration, Le Caire et Europe | ALK Hospitality", "Conseil en restauration et traiteur signature par le chef Mohammad Elkhaldy : concept, carte et coûts, formation et ouvertures, en Égypte et en Europe."],
-    ar:["استشارات المطاعم في القاهرة وأوروبا | ALK Hospitality", "استشارات للمطاعم والفنادق وضيافة بتوقيع الشيف محمد الخالدي: المفهوم، القائمة والتكاليف، تدريب الفريق والافتتاحات، في مصر وأوروبا."]
+    en:["Restaurant & Hotel Consulting, Cairo and Paris | Elkhaldy Hospitality", "Hospitality and culinary consulting by chef Mohammad Elkhaldy: concept, brand, menu engineering, training and openings, between Paris and Cairo."],
+    fr:["Conseil restaurants et hôtels, Le Caire et Paris | Elkhaldy Hospitality", "Conseil en hospitalité et en cuisine par le chef Mohammad Elkhaldy : concept, marque, carte, formation et ouvertures, entre Paris et Le Caire."],
+    ar:["استشارات المطاعم والفنادق، القاهرة وباريس | الخالدي للضيافة", "استشارات الضيافة والطهي مع الشيف محمد الخالدي: المفهوم والعلامة وهندسة القائمة والتدريب والافتتاحات، بين باريس والقاهرة."]
   },
   map:{
-    en:["Restaurants We Work With: Egypt and France | ALK Hospitality", "See on the map the restaurants and houses ALK Hospitality & Development works with, in Greater Cairo and in the Paris area."],
-    fr:["Restaurants accompagnés, Égypte et France | ALK Hospitality", "Découvrez sur la carte les restaurants et maisons avec lesquels ALK Hospitality & Development travaille, au Caire et en région parisienne."],
-    ar:["مطاعم نعمل معها في مصر وفرنسا | ALK Hospitality", "شاهد على الخريطة المطاعم والبيوت التي تعمل معها ALK للضيافة والتطوير، في القاهرة الكبرى ومنطقة باريس."]
+    en:["Restaurants We Work With: Egypt and France | Elkhaldy Hospitality", "See on the map the restaurants and houses Elkhaldy Hospitality works with, in Greater Cairo and in the Paris area."],
+    fr:["Restaurants accompagnés, Égypte et France | Elkhaldy Hospitality", "Découvrez sur la carte les restaurants et maisons avec lesquels Elkhaldy Hospitality travaille, au Caire et en région parisienne."],
+    ar:["مطاعم نعمل معها في مصر وفرنسا | الخالدي للضيافة", "شاهد على الخريطة المطاعم والبيوت التي تعمل معها الخالدي للضيافة، في القاهرة الكبرى ومنطقة باريس."]
   },
   projet:{
-    en:["Plan Your Restaurant Project in 3D | ALK Hospitality", "Enter the size of your space, see a first 3D sketch of your restaurant, café or hotel, choose your services and open your file with ALK Hospitality."],
-    fr:["Votre projet de restaurant en 3D | ALK Hospitality", "Indiquez les dimensions de votre espace, voyez une première esquisse 3D de votre restaurant, café ou hôtel, choisissez vos services et ouvrez votre dossier."],
-    ar:["صمّم مشروع مطعمك ثلاثي الأبعاد | ALK Hospitality", "أدخل مقاسات مساحتك، وشاهد تصوّرًا أوليًا ثلاثي الأبعاد لمطعمك أو مقهاك أو فندقك، واختر الخدمات وافتح ملفك مع ALK."]
+    en:["Plan Your Restaurant Project in 3D | Elkhaldy Hospitality", "Enter the size of your space, see a first 3D sketch of your restaurant, café or hotel, choose your services and open your file with Elkhaldy Hospitality."],
+    fr:["Votre projet de restaurant en 3D | Elkhaldy Hospitality", "Indiquez les dimensions de votre espace, voyez une première esquisse 3D de votre restaurant, café ou hôtel, choisissez vos services et ouvrez votre dossier."],
+    ar:["صمّم مشروع مطعمك ثلاثي الأبعاد | Elkhaldy Hospitality", "أدخل مقاسات مساحتك، وشاهد تصوّرًا أوليًا ثلاثي الأبعاد لمطعمك أو مقهاك أو فندقك، واختر الخدمات وافتح ملفك مع الخالدي للضيافة."]
   },
   privacy:{
-    en:["Privacy and Cookies | ALK Hospitality", "What data the ALK Hospitality & Development website uses, why, which services receive it, and how to use your rights."],
-    fr:["Confidentialité et cookies | ALK Hospitality", "Quelles données utilise le site ALK Hospitality & Development, pourquoi, quels services les reçoivent et comment exercer vos droits."],
-    ar:["الخصوصية وملفات تعريف الارتباط | ALK Hospitality", "ما البيانات التي يستخدمها موقع ALK للضيافة والتطوير، ولماذا، ومن يستلمها، وكيف تمارس حقوقك."]
+    en:["Privacy and Cookies | Elkhaldy Hospitality", "What data the Elkhaldy Hospitality website uses, why, which services receive it, and how to use your rights."],
+    fr:["Confidentialité et cookies | Elkhaldy Hospitality", "Quelles données utilise le site Elkhaldy Hospitality, pourquoi, quels services les reçoivent et comment exercer vos droits."],
+    ar:["الخصوصية وملفات تعريف الارتباط | Elkhaldy Hospitality", "ما البيانات التي يستخدمها موقع الخالدي للضيافة، ولماذا، ومن يستلمها، وكيف تمارس حقوقك."]
   }
 };
 const PAGE = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
