@@ -4,7 +4,7 @@ let client = null, session = null, projects = [], cur = 0, viewer = null, mode =
 
 async function getViewer(){
   if (viewer !== null) return viewer;
-  try { const m = await import("./alk3d.js?v=9"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
+  try { const m = await import("./alk3d.js?v=13"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
   return viewer;
 }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
@@ -57,7 +57,7 @@ async function load(){
   }
   saveLocal(keep);
   const {data, error} = await client.from("projects").select("*").or(`user_id.eq.${session.user.id},email.eq."${email}"`).order("created_at", {ascending:false});
-  /* a file changed before payment has versions (ALK-XXXXX_2): only the last one is shown */
+  /* a file changed before payment has versions (ELK-XXXXX_2): only the last one is shown */
   const ver = r => { const [b, n] = r.ref.split("_"); return [b, +(n || 1)]; };
   const last = r => r.status !== "pending" || !data.some(x => ver(x)[0] === ver(r)[0] && ver(x)[1] > ver(r)[1]);
   projects = error ? [] : data.filter(last).map(r => ({ref:r.ref, venue:r.venue, country:r.country, cityName:r.city, person:r.person, phone:r.phone, email:r.email, cfg:PLAN.clean(r.config), total:+r.total, status:r.status, note:r.chef_note, date:r.visit_date, slot:r.visit_slot, created:r.created_at}));
