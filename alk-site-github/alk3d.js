@@ -376,7 +376,7 @@ export function createViewer(host){
       /* the sign of the house */
       const c = document.createElement("canvas"), k = c.getContext("2d"); c.width = 1024; c.height = 192;
       k.fillStyle = "#14100c"; k.fillRect(0, 0, 1024, 192); k.strokeStyle = "#c9a96e"; k.lineWidth = 8; k.strokeRect(12, 12, 1000, 168);
-      k.fillStyle = "#ffdc9c"; k.textAlign = "center"; k.textBaseline = "middle"; k.font = "500 104px Cinzel, Amiri, serif"; k.fillText(typeof t === "function" && t().signName || "ALK", 512, 104, 940);
+      k.fillStyle = "#ffdc9c"; k.textAlign = "center"; k.textBaseline = "middle"; k.font = "400 104px 'Gilda Display', Amiri, serif"; k.fillText(typeof t === "function" && t().signName || "ELKHALDY", 512, 104, 940);
       const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
       const w = Math.min(L * .4, 5.4), sm = new THREE.MeshBasicMaterial({map:tx, side:THREE.FrontSide});
       [0, Math.PI].forEach(r => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * .1875), sm); m.position.set(0, H + w * .094 + .1, W / 2 + (r ? -.03 : .03)); m.rotation.y = r; g.add(m); });
