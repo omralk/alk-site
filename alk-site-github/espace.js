@@ -4,7 +4,7 @@ let client = null, session = null, projects = [], cur = 0, viewer = null, mode =
 
 async function getViewer(){
   if (viewer !== null) return viewer;
-  try { const m = await import("./alk3d.js?v=8"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
+  try { const m = await import("./alk3d.js?v=9"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
   return viewer;
 }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
@@ -56,7 +56,7 @@ async function load(){
     if (error && !/duplicate/i.test(error.message)) keep.push(p);
   }
   saveLocal(keep);
-  const {data, error} = await client.from("projects").select("*").order("created_at", {ascending:false});
+  const {data, error} = await client.from("projects").select("*").or(`user_id.eq.${session.user.id},email.eq."${email}"`).order("created_at", {ascending:false});
   /* a file changed before payment has versions (ALK-XXXXX_2): only the last one is shown */
   const ver = r => { const [b, n] = r.ref.split("_"); return [b, +(n || 1)]; };
   const last = r => r.status !== "pending" || !data.some(x => ver(x)[0] === ver(r)[0] && ver(x)[1] > ver(r)[1]);
@@ -96,6 +96,9 @@ async function show(){
   if (!inside) { setMode(recovering ? "new" : mode === "new" ? "in" : mode); $("title").textContent = d.acH1; return; }
   const name = session && session.user.user_metadata && session.user.user_metadata.name;
   $("title").textContent = name ? d.hello(name) : d.acH1;
+  /* the database says who is an admin, this only shows the link */
+  $("adminLink").hidden = true;
+  if (session) client.rpc("is_admin").then(r => { $("adminLink").hidden = r.data !== true; });
   await load(); if (cur >= projects.length) cur = 0;
   renderList(); renderDetail();
 }
