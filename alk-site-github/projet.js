@@ -4,7 +4,7 @@ let cfg = PLAN.clean((() => { try { return JSON.parse(localStorage.getItem(DRAFT
 let step = 1, signedUp = "", file = null, viewer = null, client = null, session = null, loginMode = false;
 
 /* ---------- 3D sketch ---------- */
-try { const m = await import("./alk3d.js?v=13"); viewer = m.createViewer($("stage3d")); }
+try { const m = await import("./alk3d.js?v=14"); viewer = m.createViewer($("stage3d")); }
 catch (e) { $("noGl").hidden = false; $("views").hidden = true; }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
 
@@ -154,7 +154,7 @@ $("s4").addEventListener("submit", async e => {
     try {
       const email = v("email"), password = $("j-pass").value;
       const r = loginMode ? await client.auth.signInWithPassword({email, password})
-        : await client.auth.signUp({email, password, options:{data:{name:v("person")}, emailRedirectTo:new URL("espace.html", location.href).href}});
+        : await client.auth.signUp({email, password, options:{data:{name:v("person")}, emailRedirectTo:mailBack()}});
       if (r.error) {
         if (/registered|exists/i.test(r.error.message)) { loginMode = true; renderAcct(); $("e-email").textContent = d.eExists; $("j-pass").focus(); }
         else $("e-pass").textContent = loginMode ? d.eAuth : d.eSend;
