@@ -10,6 +10,8 @@ scatter("kosh", 470, 478, 50, 26, (g, x, y, i) => { const a = rnd() * 6.283; if 
 document.querySelectorAll("#lines path, #lines circle").forEach(e => e.setAttribute("pathLength", "1"));
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("draw").classList.add("anim");
 
+const PLATES = ["dish0", "dish1", "dish2", "dish3", "sweet0", "sweet1", "sweet2", "sweet3"];
+const PRESS = ["https://www.leparisien.fr/culture-loisirs/sortir-region-parisienne/taste-of-paris-trois-grands-chefs-nous-racontent-leur-plat-signature-08-05-2019-8067891.php", "https://www.academiedugout.fr/chefs/mohammad-elkhaldy_117486"];
 function render(){
   const d = t();
   $("diffs").innerHTML = d.diffs.map(x => `<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("");
@@ -22,6 +24,12 @@ function render(){
   document.querySelectorAll("#frames img").forEach((im, n) => im.alt = GALLERY[n]["alt_" + LANG] || GALLERY[n].alt_en || "");
   $("storyList").innerHTML = d.story.map(x => `<li><b>${esc(x[0])}</b><p>${esc(x[1])}</p></li>`).join("");
   $("svc").innerHTML = d.svc.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("");
+  $("method").innerHTML = d.method.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("");
+  $("concepts").innerHTML = d.concepts.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("");
+  $("cases").innerHTML = d.work.map(x => `<li><h3>${esc(x[0])}</h3><b>${esc(x[1])}</b><p>${esc(x[2])}</p></li>`).join("");
+  $("arch").innerHTML = d.archive.map(x => `<figure><div class="im"><img src="img/work/${x[0]}.jpg" width="1000" height="836" alt="" loading="lazy" decoding="async"></div><figcaption>${esc(x[1])}<small>${esc(x[2])}</small></figcaption></figure>`).join("");
+  $("plates").innerHTML = PLATES.map(p => `<div class="im"><img src="img/work/${p}.jpg" width="640" height="1113" alt="${esc(d.dishAlt)}" loading="lazy" decoding="async"></div>`).join("");
+  $("press").innerHTML = d.press.map((x, i) => `<li><a href="${PRESS[i]}" target="_blank" rel="noopener"><h3>${esc(x[0])}</h3><small>${esc(x[1])} · ${esc(x[2])}</small><span>${esc(d.readPress)}</span></a></li>`).join("");
   const cls = ["open", "progress", "done"];
   const words = d.ticker.map(w => `<span>${esc(w)}<i></i></span>`).join("");
   $("ticker").innerHTML = words;
