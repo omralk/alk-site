@@ -43,6 +43,10 @@ const CONTENT = Promise.allSettled([getJSON("content/settings.json"), getJSON("c
   if (pl.status === "fulfilled" && Array.isArray(pl.value)) PLACES = pl.value.filter(p => p && p.name).map(normPlace);
   if (ga.status === "fulfilled" && Array.isArray(ga.value)) GALLERY = ga.value.filter(g => g && g.image).map(g => ({...g, image:asset(g.image)}));
   LIVE = !!(SETTINGS.FORM_ENDPOINT && SETTINGS.REVOLUT_PAYMENT_LINK);
+  /* the map: restaurants come from the admin page (Supabase). content/places.json is only the spare copy */
+  if (!$("map") || !SETTINGS.SUPABASE_URL || !SETTINGS.SUPABASE_KEY) return;
+  return fetch(SETTINGS.SUPABASE_URL + "/rest/v1/places?select=*&visible=is.true&order=id", {headers:{apikey:SETTINGS.SUPABASE_KEY}, signal:AbortSignal.timeout(4000)})
+    .then(r => r.ok ? r.json() : []).then(a => { if (Array.isArray(a) && a.length) PLACES = a.map(p => normPlace({...p, confirm:p.status === "tbc"})); }).catch(() => {});
 });
 
 /* Map statuses: done (champagne) | progress (bronze) | open (sand, dashed) | own (ivory). Places come from content/places.json. */
