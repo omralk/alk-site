@@ -45,7 +45,7 @@ async function openFile(p){
   $("dbody").innerHTML = `<h2>${esc(p.venue || p.ref)}</h2><p class="note" style="margin:6px 0 0">${esc(p.ref)} · créé le ${esc(fmtDate(p.created_at))}</p><ul class="recap">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${b}</span></li>`).join("")}</ul>`;
   $("p-status").value = p.status; $("p-date").value = p.visit_date || ""; $("p-slot").value = p.visit_slot || "";
   $("p-note").value = p.chef_note || ""; $("p-private").value = notes[p.id] || ""; $("p-msg").textContent = "";
-  if (viewer === null) try { viewer = (await import("./alk3d.js?v=13")).createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; }
+  if (viewer === null) try { viewer = (await import("./alk3d.js?v=14")).createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; }
   if (viewer && cur === p) viewer.update(L);
 }
 const busy = async (form, msg, job) => {
