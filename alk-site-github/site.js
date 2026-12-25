@@ -118,7 +118,7 @@ en:{
   doneTitle:"See you soon.",
   at:(d,s)=>`${d} at ${s}`,
   doneBody:(n,w)=>`${n} is on the map as a file opened.${w ? ` Visit requested for ${w}.` : ""} As our work together advances, your point changes colour.`,
-  doneLive:(n,w)=>`We received the file for ${n}.${w ? ` Visit requested for ${w}.` : ""} Once we confirm your payment and your visit, your restaurant appears on our map.`,
+  doneLive:(n,w)=>`We received the file for ${n}.${w ? ` Visit requested for ${w}.` : ""} Once we confirm your payment and your visit, your project appears on our map.`,
   demoNote:"Demo: nothing is paid or sent, and your point is only shown in this browser.",
   showMine:"Show it on the map"
 },
@@ -177,7 +177,7 @@ fr:{
   doneTitle:"À très bientôt.",
   at:(d,s)=>`le ${d} à ${s}`,
   doneBody:(n,w)=>`${n} est sur la carte en dossier ouvert.${w ? ` Visite demandée ${w}.` : ""} À mesure que notre travail avance, votre point change de couleur.`,
-  doneLive:(n,w)=>`Nous avons bien reçu le dossier de ${n}.${w ? ` Visite demandée ${w}.` : ""} Dès que nous aurons confirmé votre paiement et votre visite, votre restaurant apparaîtra sur notre carte.`,
+  doneLive:(n,w)=>`Nous avons bien reçu le dossier de ${n}.${w ? ` Visite demandée ${w}.` : ""} Dès que nous aurons confirmé votre paiement et votre visite, votre projet apparaîtra sur notre carte.`,
   demoNote:"Démo : rien n’est payé ni envoyé, et votre point n’apparaît que dans ce navigateur.",
   showMine:"Le voir sur la carte"
 },
@@ -232,7 +232,7 @@ ar:{
   doneTitle:"نراك قريبًا.",
   at:(d,s)=>`يوم ${d} الساعة ${s}`,
   doneBody:(n,w)=>`${n} على الخريطة كملف مفتوح.${w ? ` طُلبت الزيارة ${w}.` : ""} ومع تقدّم عملنا معًا يتغيّر لون نقطتك.`,
-  doneLive:(n,w)=>`استلمنا ملف ${n}.${w ? ` طُلبت الزيارة ${w}.` : ""} حين نؤكد دفعتك وموعد زيارتك، يظهر مطعمك على خريطتنا.`,
+  doneLive:(n,w)=>`استلمنا ملف ${n}.${w ? ` طُلبت الزيارة ${w}.` : ""} حين نؤكد دفعتك وموعد زيارتك، يظهر مشروعك على خريطتنا.`,
   demoNote:"تجربة: لا يُدفع أو يُرسل شيء، ونقطتك تظهر في هذا المتصفح فقط.",
   showMine:"اعرضه على الخريطة"
 }};
@@ -319,7 +319,7 @@ function initMenu(){
   btn.addEventListener("click", () => set(!head.classList.contains("open")));
   $("menu").addEventListener("click", e => { if (e.target.closest("a")) set(false); });
   addEventListener("keydown", e => { if (e.key === "Escape" && head.classList.contains("open")) { set(false); btn.focus(); } });
-  matchMedia("(min-width: 1081px)").addEventListener("change", e => { if (e.matches) set(false); });
+  matchMedia("(min-width: 1241px)").addEventListener("change", e => { if (e.matches) set(false); });
   document.querySelectorAll("#langs button").forEach(b => b.addEventListener("click", label));
   label();
 }
