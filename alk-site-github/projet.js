@@ -1,10 +1,10 @@
 await CONTENT;
 const DRAFT = "alk-draft";
 let cfg = PLAN.clean((() => { try { return JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) { return null; } })());
-let step = 1, file = null, viewer = null, client = null, session = null, loginMode = false;
+let step = 1, signedUp = "", file = null, viewer = null, client = null, session = null, loginMode = false;
 
 /* ---------- 3D sketch ---------- */
-try { const m = await import("./alk3d.js?v=4"); viewer = m.createViewer($("stage3d")); }
+try { const m = await import("./alk3d.js?v=8"); viewer = m.createViewer($("stage3d")); }
 catch (e) { $("noGl").hidden = false; $("views").hidden = true; }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
 
@@ -13,6 +13,7 @@ function refresh(){
   cfg = PLAN.clean(cfg);
   try { localStorage.setItem(DRAFT, JSON.stringify(cfg)); } catch (e) {}
   const d = t(), p = PLAN.layout(cfg);
+  $("kitchenGrp").hidden = cfg.type === "cloud"; /* no room to open onto */
   if (viewer) viewer.update(p);
   const fig = (k, v, u) => `<div><dt>${d[k]}</dt><dd>${v}${u ? ` <small>${u}</small>` : ""}</dd></div>`;
   $("figs").innerHTML = fig("stArea", p.area + p.terraceArea, "m²") + fig("stKitchen", p.kitchenArea, "m²") + fig("stDining", p.diningArea, "m²") + (p.seat === "none" ? fig("stTerrace", p.terraceArea, "m²") : fig("stCap", p.capacity, ""));
@@ -24,7 +25,11 @@ function refresh(){
 function renderTypes(){
   const d = t();
   $("types").innerHTML = PLAN.TYPE_KEYS.map(k => `<label class="opt"><input type="radio" name="type" value="${k}"${cfg.type === k ? " checked" : ""}><b>${esc(d.typeNames[k])}</b><span>${esc(d.typeDesc[k])}</span></label>`).join("");
-  $("types").querySelectorAll("input").forEach(i => i.onchange = () => { cfg.type = i.value; renderRanges(); refresh(); });
+  $("types").querySelectorAll("input").forEach(i => i.onchange = () => {
+    const was = PLAN.PRESETS[cfg.type], same = Object.keys(was).every(k => +cfg[k] === was[k] || (k === "covers" && cfg.type === "cloud"));
+    cfg.type = i.value; if (same) Object.assign(cfg, PLAN.PRESETS[cfg.type]);
+    renderRanges(); refresh();
+  });
 }
 /* ---------- step 2: the space ---------- */
 const RANGES = [["length", "fLength", .5], ["width", "fWidth", .5], ["height", "fHeight", .1], ["covers", "fCovers", 1]];
@@ -62,9 +67,13 @@ function go(n){
   step = n;
   for (let k = 1; k <= 7; k++) $("s" + k).hidden = k !== n;
   document.querySelectorAll("#stepper li").forEach(li => { const k = +li.dataset.n; li.className = k < n && n < 5 ? "ok" : k < n ? "done" : ""; li.toggleAttribute("aria-current", false); if (k === Math.min(n, 6)) li.setAttribute("aria-current", "step"); });
+  /* keeps the current step in sight when the bar is wider than the phone */
+  const bar = $("stepper"), cur = bar.querySelector("[aria-current]");
+  if (cur) bar.scrollBy({left:cur.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - cur.offsetWidth) / 2});
   if (n === 5) renderRecap();
-  const top = document.querySelector(".cfg").getBoundingClientRect().top + scrollY - 90;
-  if (scrollY > top) scrollTo({top, behavior:"smooth"});
+  /* on a phone, the form steps start at the form and not at the sketch */
+  const top = document.querySelector(n > 3 && innerWidth < 981 ? "#stepper" : ".cfg").getBoundingClientRect().top + scrollY - 90;
+  if (scrollY > top || n > 3) scrollTo({top, behavior:"smooth"});
 }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
 $("stepper").onclick = e => { const li = e.target.closest("li.ok"); if (li) go(+li.dataset.n); };
@@ -95,7 +104,9 @@ function renderAcct(){
 $("acctSwitch").onclick = () => { loginMode = !loginMode; $("e-email").textContent = $("e-pass").textContent = ""; renderAcct(); };
 $("logout").onclick = async () => { await client.auth.signOut(); session = null; renderAcct(); };
 const validEmail = v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
-const validPhone = v => /^\+?\d{8,15}$/.test(v.replace(/[\s\-().]/g, ""));
+/* Arabic and Persian digits become 0-9 */
+const latin = v => v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, c => c.charCodeAt(0) & 15);
+const validPhone = v => /^\+?\d{8,15}$/.test(latin(v).replace(/[\s\-().\/]/g, ""));
 function check(fields){
   let first = null;
   fields.forEach(([k, ok, msg]) => { const f = $("j-" + k); f.setAttribute("aria-invalid", !ok); $("e-" + k).textContent = ok ? "" : msg; if (!ok && !first) first = f; });
@@ -115,17 +126,18 @@ async function send(stage, btn, errId){
       venue:file.venue, country:countryName(file.country, "en"), city:file.cityName, person:file.person, phone:file.phone,
       project:T.en.typeNames[file.cfg.type], length_m:file.cfg.length, width_m:file.cfg.width, height_m:file.cfg.height, surface_m2:p.area,
       terrace:file.cfg.terrace ? `yes (${p.terraceArea} m²)` : "no", covers_wanted:file.cfg.covers, capacity_estimate:p.capacity,
-      atmosphere:T.en.styles[file.cfg.style], kitchen:file.cfg.kitchen, services:svcNames(file.cfg), total_usd:file.total,
+      atmosphere:T.en.styles[file.cfg.style], kitchen:file.cfg.type === "cloud" ? "delivery only" : file.cfg.kitchen, services:svcNames(file.cfg) || "none chosen", total_usd:file.total,
       visit_date:file.date || "", visit_time:file.slot || "", account:session ? "yes" : "no", language:LANG, _gotcha:$("j-web").value})});
     if (!r.ok) throw new Error(r.status);
     return true;
   } catch (e) { $(errId).textContent = d.eSend; return false; }
   finally { btn.disabled = false; btn.textContent = lab; }
 }
-/* saves the project in the client's account (Supabase). Returns false when it must wait for a sign-in. */
+/* saves the project in Supabase. Returns false when it could not (it then waits in this browser). */
 async function saveRemote(){
-  if (!client || !session) return false;
-  const {error} = await client.from("projects").insert({ref:file.ref, venue:file.venue, country:file.country, city:file.cityName, person:file.person, phone:file.phone, email:session.user.email, config:file.cfg, total:file.total});
+  if (!client) return false;
+  /* saved even before the email is confirmed: the client sees it once signed in with this email */
+  const {error} = await client.from("projects").insert({ref:file.ref, venue:file.venue, country:file.country, city:file.cityName, person:file.person, phone:file.phone, email:file.email.toLowerCase(), config:file.cfg, total:file.total, ...(session ? {} : {user_id:null})});
   return !error;
 }
 $("s4").addEventListener("submit", async e => {
@@ -135,7 +147,9 @@ $("s4").addEventListener("submit", async e => {
     ...(session ? [] : [["email", validEmail(v("email")), d.eEmail]]), ...(needPass ? [["pass", $("j-pass").value.length >= 8, d.ePassword]] : [])])) return;
   const btn = $("next4"), lab = btn.textContent; $("e-send4").textContent = "";
   let confirmLater = false;
-  if (needPass) {
+  /* back from the recap to change something: the account was already created a moment ago */
+  if (needPass && !loginMode && signedUp === v("email").toLowerCase()) confirmLater = true;
+  else if (needPass) {
     btn.disabled = true; btn.textContent = d.sending;
     try {
       const email = v("email"), password = $("j-pass").value;
@@ -143,18 +157,25 @@ $("s4").addEventListener("submit", async e => {
         : await client.auth.signUp({email, password, options:{data:{name:v("person")}, emailRedirectTo:new URL("espace.html", location.href).href}});
       if (r.error) {
         if (/registered|exists/i.test(r.error.message)) { loginMode = true; renderAcct(); $("e-email").textContent = d.eExists; $("j-pass").focus(); }
-        else $("e-pass").textContent = loginMode ? d.eAuth : r.error.message;
+        else $("e-pass").textContent = loginMode ? d.eAuth : d.eSend;
         return;
       }
       session = r.data.session;
       /* email confirmation switched on: the project waits in this browser until the first sign-in */
-      if (!session) confirmLater = true;
+      if (!session) { confirmLater = true; signedUp = email.toLowerCase(); }
     } catch (err) { $("e-send4").textContent = d.eSend; return; }
     finally { btn.disabled = false; btn.textContent = lab; }
   }
-  file = {ref:file && file.ref || newRef(), venue:v("venue"), country:$("j-country").value, city:isEgypt() ? $("j-city").value : "", cityName:isEgypt() ? T.en.cities[$("j-city").value] : v("cityText"),
-    person:v("person"), phone:v("phone"), email:session ? session.user.email : v("email"), cfg:PLAN.clean(cfg), total:total(), status:"pending", created:new Date().toISOString()};
-  if (!await send("file", btn, "e-send4")) return;
+  const before = file;
+  file = {ref:before ? before.ref : newRef(), venue:v("venue"), country:$("j-country").value, city:isEgypt() ? $("j-city").value : "", cityName:isEgypt() ? T.en.cities[$("j-city").value] : v("cityText"),
+    person:v("person"), phone:latin(v("phone")), email:session ? session.user.email : v("email"), cfg:PLAN.clean(cfg), total:total(), status:"pending", created:new Date().toISOString()};
+  if (before) {
+    /* nothing changed: straight to the recap. Changed: version 2, 3… of the same file */
+    const same = x => JSON.stringify({...x, ref:"", created:"", date:"", slot:""});
+    if (same(before) === same(file)) { file = before; $("confirmNote").hidden = !confirmLater; renderAcct(); return go(5); }
+    const [base, n] = before.ref.split("_"); file.ref = base + "_" + (+(n || 1) + 1);
+  }
+  if (!await send("file", btn, "e-send4")) { file = before; return; }
   const saved = await saveRemote();
   saveLocal(localProjects().filter(x => x.ref !== file.ref).concat(saved ? [] : [file]));
   $("confirmNote").hidden = !confirmLater;
@@ -166,8 +187,8 @@ function renderRecap(){
   if (!file) return;
   const d = t(), c = file.cfg, p = PLAN.layout(c);
   const rows = [[d.c1, d.typeNames[c.type]], [d.qSpace, d.recapSpace(c.length, c.width, p.area) + (c.terrace ? ` + ${d.fTerrace.toLowerCase()} ${p.terraceArea} m²` : "")],
-    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], [d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed],
-    [d.c3, c.services.map(k => d.services[k][0]).join(", ") || "—"], [d.fVenue, file.venue]];
+    ...(c.type === "cloud" ? [] : [[d.fCovers, d.covers(c.covers)]]), [d.fStyle, d.styles[c.style]], ...(c.type === "cloud" ? [] : [[d.fKitchen, c.kitchen === "open" ? d.kitchenOpen : d.kitchenClosed]]),
+    [d.c3, c.services.map(k => d.services[k][0]).join(", ") || d.svcNone], [d.fVenue, file.venue]];
   $("recap").innerHTML = rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("");
   $("total5").textContent = money(file.total);
   $("payRef").textContent = LIVE ? d.payRef(file.ref) : "";
@@ -188,7 +209,8 @@ function toBooking(){
   go(6); (calMode() ? $("calBtn") : $("j-date")).focus();
 }
 $("demoPay").onclick = toBooking; $("payNext").onclick = toBooking;
-const when = () => file && file.date ? t().at(file.date, file.slot) : "";
+const longDate = s => new Intl.DateTimeFormat(LANG === "ar" ? "ar-EG" : LANG, {dateStyle:"long"}).format(new Date(s + "T12:00"));
+const when = () => file && file.date ? t().at(longDate(file.date), file.slot) : "";
 $("s6").addEventListener("submit", async e => {
   e.preventDefault(); const d = t();
   if (calMode()) { file.date = ""; file.slot = ""; }
