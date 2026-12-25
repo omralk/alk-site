@@ -4,7 +4,7 @@ let cfg = PLAN.clean((() => { try { return JSON.parse(localStorage.getItem(DRAFT
 let step = 1, signedUp = "", file = null, viewer = null, client = null, session = null, loginMode = false;
 
 /* ---------- 3D sketch ---------- */
-try { const m = await import("./alk3d.js?v=8"); viewer = m.createViewer($("stage3d")); }
+try { const m = await import("./alk3d.js?v=9"); viewer = m.createViewer($("stage3d")); }
 catch (e) { $("noGl").hidden = false; $("views").hidden = true; }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
 
