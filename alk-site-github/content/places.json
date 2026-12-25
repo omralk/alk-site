@@ -2,7 +2,7 @@
   {
     "name": "Catchy Fish & More",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "boat",
     "area": "zamalek",
     "location": "",
@@ -20,7 +20,7 @@
   {
     "name": "Aubaine",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "restaurant",
     "area": "zayed",
     "location": "",
@@ -38,7 +38,7 @@
   {
     "name": "The Smokery",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "restaurant",
     "area": "katameya",
     "location": "",
@@ -56,7 +56,7 @@
   {
     "name": "Sky City Luxury Apartments",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "residence",
     "area": "nasr",
     "location": "",
@@ -74,7 +74,7 @@
   {
     "name": "Juli’s Restaurant & Cafe",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "restaurant",
     "area": "heliopolis",
     "location": "",
@@ -92,7 +92,7 @@
   {
     "name": "Beit Ward",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "restaurant",
     "area": "dokki",
     "location": "",
@@ -110,7 +110,7 @@
   {
     "name": "AREV Bistro",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "bistro",
     "area": "almaza",
     "location": "",
@@ -128,7 +128,7 @@
   {
     "name": "Le Petit Jardin",
     "status": "done",
-    "confirm": true,
+    "confirm": false,
     "type": "restaurant",
     "area": "paris",
     "location": "",
