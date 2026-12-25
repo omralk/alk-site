@@ -3,7 +3,7 @@ LANG = "fr";
 await CONTENT;
 const d = T.fr, FLOW = ["pending", "paid", "visit", "progress", "done", "cancelled"], P_ST = ["open", "progress", "done", "own", "tbc"];
 let client = null, projects = [], notes = {}, places = [], cur = null, place = null, viewer = null;
-applyText(); initMenu(); document.title = "ALK Hospitality · Administration";
+applyText(); initMenu(); document.title = "Elkhaldy Hospitality · Administration";
 const FAIL = "Impossible d’enregistrer. Vérifiez votre connexion et réessayez.";
 const fmtDate = s => new Intl.DateTimeFormat("fr", {dateStyle:"long"}).format(new Date(s));
 const options = (list, names) => list.map(k => `<option value="${k}">${esc(names[k])}</option>`).join("");
@@ -23,7 +23,7 @@ addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
 async function loadFiles(){
   const [p, n] = await Promise.all([client.from("projects").select("*").order("created_at", {ascending:false}), client.from("project_notes").select("project_id,note")]);
   if (p.error || n.error) throw p.error || n.error;
-  /* a file changed before payment has versions (ALK-XXXXX_2): only the last one is shown */
+  /* a file changed before payment has versions (ELK-XXXXX_2): only the last one is shown */
   const ver = r => { const [b, k] = r.ref.split("_"); return [b, +(k || 1)]; };
   projects = p.data.filter(r => r.status !== "pending" || !p.data.some(x => ver(x)[0] === ver(r)[0] && ver(x)[1] > ver(r)[1]));
   notes = Object.fromEntries(n.data.map(x => [x.project_id, x.note]));
@@ -45,7 +45,7 @@ async function openFile(p){
   $("dbody").innerHTML = `<h2>${esc(p.venue || p.ref)}</h2><p class="note" style="margin:6px 0 0">${esc(p.ref)} · créé le ${esc(fmtDate(p.created_at))}</p><ul class="recap">${rows.map(([a, b]) => `<li><span>${esc(a)}</span><span>${b}</span></li>`).join("")}</ul>`;
   $("p-status").value = p.status; $("p-date").value = p.visit_date || ""; $("p-slot").value = p.visit_slot || "";
   $("p-note").value = p.chef_note || ""; $("p-private").value = notes[p.id] || ""; $("p-msg").textContent = "";
-  if (viewer === null) try { viewer = (await import("./alk3d.js?v=9")).createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; }
+  if (viewer === null) try { viewer = (await import("./alk3d.js?v=13")).createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; }
   if (viewer && cur === p) viewer.update(L);
 }
 const busy = async (form, msg, job) => {
