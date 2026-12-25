@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+S5cjrE2kA9WKYoBqOcm8PSjn1mZpTjpO5Uc7USBpj0=' https://cdn.jsdelivr.net/npm/three@0.170.0/ https://cdn.jsdelivr.net/npm/d3@7.9.0/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/ https://cdn.jsdelivr.net/npm/@supabase/ https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0a08">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ALK Hospitality · Administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Raleway:wght@300;400;500&family=Cormorant+Garamond:wght@500&family=Jost:wght@400&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=9">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+.intro{padding-block:44px 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.intro h1{font-size:clamp(40px,4.8vw,62px);font-weight:300}
+.intro p{color:var(--muted);margin:12px 0 0;max-width:48ch}
+.auth{max-width:520px;margin:0 0 96px;border:1px solid var(--line);background:var(--panel);padding:30px}
+.auth h2{font-size:34px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{flex:1;min-height:46px;border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet)}
+.tabs button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--steel);text-decoration:underline;cursor:pointer;font-size:14px;min-height:40px}
+.okmsg{color:var(--red-ink);font-size:14px;margin:14px 0 0}
+.okmsg:empty{display:none}
+.dash{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding-bottom:96px;align-items:start}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist button{display:block;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:start;color:var(--muted)}
+.plist button:hover,.plist button[aria-current=true]{color:var(--ink);background:linear-gradient(90deg,rgba(201,169,110,.07),transparent)}
+.plist b{display:block;font:400 22px/1.2 var(--display);color:var(--ink)}
+.plist small{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.pending{color:var(--steel)}.badge.done{color:var(--red)}.badge.progress,.badge.visit{color:var(--gold)}.badge.cancelled{color:var(--quiet)}
+.detail{border:1px solid var(--line);background:var(--panel)}
+.stage3d{position:relative;height:min(52vh,480px);border-bottom:1px solid var(--line);direction:ltr}
+.stage3d canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.views{position:absolute;top:14px;inset-inline-start:14px;display:flex;border:1px solid var(--line2);background:rgba(12,10,8,.8)}
+.views button{min-height:38px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet)}
+.views button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.dbody{padding:26px}
+.dbody h2{font-size:38px}
+.timeline{display:flex;list-style:none;margin:22px 0 0;padding:0;border:1px solid var(--line)}
+.timeline li{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--quiet);border-inline-end:1px solid var(--line)}
+.timeline li:last-child{border:0}
+.timeline li.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.timeline li.past{color:var(--muted)}
+.recap{list-style:none;margin:20px 0 0;padding:0}
+.recap li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recap li span:first-child{color:var(--quiet)}
+.recap li span:last-child{text-align:end}
+.chef{margin:22px 0 0;padding:18px 20px;border-inline-start:2px solid var(--red);background:rgba(201,169,110,.06)}
+.chef p:first-child{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.chef p:last-child{margin:8px 0 0;font:300 20px/1.5 var(--display);color:var(--ink);white-space:pre-line}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}.stage3d{height:42vh}}
+@media(max-width:600px){.auth,.dbody{padding:18px}.timeline li{font-size:10px;padding:8px 4px;letter-spacing:.04em}}
+.gate{padding-bottom:96px;color:var(--muted);max-width:60ch}
+.gate a{color:var(--red)}
+#app>.tabs{margin-bottom:28px}
+#files[hidden],#places[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+.field textarea{display:block;width:100%;padding:10px 12px;font-size:16px;line-height:1.5;background:transparent;border:1px solid var(--line2);border-radius:0;resize:vertical}
+.field textarea:focus{outline:none;border-color:var(--red)}
+.field input[type=time]{color-scheme:dark}
+.plist{max-height:70vh;overflow-y:auto;margin-top:18px}
+.check{display:flex;gap:10px;align-items:center;margin-top:18px;min-height:44px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--red)}
+.recap a{color:var(--ink)}
+.recap li span:first-child{min-width:min-content}
+.stage3d{height:min(38vh,340px)}
+.dbody .plist b,.plist b{font-size:18px}
+@media(max-width:900px){.plist{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="ALK Hospitality &amp; Development">
+      <svg viewBox="0 0 236 60" aria-hidden="true"><mask id="toqueCut"><rect x="10" y="0" width="28" height="34" fill="#fff"/><g fill="#000"><rect x="18" y="8.5" width="1.5" height="9.5" rx=".75"/><rect x="21.8" y="8" width="1.5" height="10.5" rx=".75"/><rect x="25.6" y="8" width="1.5" height="10.5" rx=".75"/><rect x="29.4" y="8.5" width="1.5" height="9.5" rx=".75"/></g></mask><g class="toque" fill="#c9a96e"><path mask="url(#toqueCut)" d="M14 24V7.6c0-2 1.4-3.3 3.3-3.4 4.5-.5 9-.5 13.4 0 1.9.1 3.3 1.4 3.3 3.4V24Z"/><rect x="14" y="26" width="20" height="4.2"/></g><g fill="#f2ebdf"><g class="kl"><g transform="translate(1 30) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g><g class="kr"><g transform="translate(47 30) scale(-1 1) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g></g><g class="wm"><text x="60" y="33" fill="#f2ebdf" font-family="Cormorant Garamond,Georgia,serif" font-size="34" font-weight="600" letter-spacing="6">ALK</text><text x="61.5" y="47.5" fill="#c9a96e" font-family="Jost,Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="500" letter-spacing="2.2">HOSPITALITY &amp; DEVELOPMENT</text></g></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Menu"><a href="index.html">Voir le site</a><a href="map.html">Voir la carte</a><a href="espace.html">Espace client</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Administration</h1><p id="lead"></p></div>
+    <div class="row" id="topActs" hidden><button class="btn ghost" type="button" id="logout">Se déconnecter</button></div>
+  </div>
+  <p id="gate" class="gate" role="status">Chargement…</p>
+
+  <div id="app" hidden>
+    <div class="tabs" id="tabs" role="group"><button type="button" data-tab="files" aria-pressed="true">Dossiers</button><button type="button" data-tab="places" aria-pressed="false">Restaurants de la carte</button></div>
+
+    <div class="dash" id="files">
+      <section>
+        <div class="grid2">
+          <label class="field"><span>Chercher</span><input id="q" type="search" autocomplete="off"></label>
+          <label class="field"><span>Statut</span><select id="fStatus"></select></label>
+        </div>
+        <ul class="plist" id="plist"></ul><p class="note" id="none" hidden>Aucun dossier.</p>
+      </section>
+      <section class="detail" id="detail" hidden>
+        <div class="stage3d" id="stage3d"><p class="nogl" id="noGl" hidden>La 3D ne peut pas s’afficher sur cet appareil.</p><span class="proto">Prototype</span></div>
+        <div class="dbody">
+          <div id="dbody"></div>
+          <form id="pform">
+            <label class="field"><span>Statut du dossier</span><select id="p-status"></select></label>
+            <div class="grid2">
+              <label class="field"><span>Date de la visite</span><input id="p-date" type="date"></label>
+              <label class="field"><span>Heure</span><input id="p-slot" type="time"></label>
+            </div>
+            <label class="field"><span>Mot du chef : le client le voit</span><textarea id="p-note" rows="4" maxlength="2000"></textarea></label>
+            <label class="field"><span>Note privée : visible par les admins seulement</span><textarea id="p-private" rows="4" maxlength="4000"></textarea></label>
+            <div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="toMap">Ajouter à la carte</button></div>
+            <p class="okmsg" id="p-msg" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div class="dash" id="places" hidden>
+      <section><div class="row" style="margin:0 0 18px"><button class="btn" type="button" id="newPlace">Ajouter un restaurant</button></div><ul class="plist" id="rlist"></ul></section>
+      <section class="detail">
+        <form class="dbody" id="rform">
+          <h2 id="r-title"></h2>
+          <label class="field"><span>Nom</span><input id="r-name" required maxlength="120"></label>
+          <div class="grid2">
+            <label class="field"><span>Statut</span><select id="r-status"></select></label>
+            <label class="field"><span>Type</span><select id="r-type"></select></label>
+          </div>
+          <label class="field"><span>Ville ou quartier affiché</span><input id="r-location" maxlength="120"></label>
+          <label class="field"><span>Position sur la carte</span><input id="r-pos" inputmode="text" placeholder="30.0568, 31.2261" autocomplete="off"><em class="err" id="e-pos"></em></label>
+          <p class="note">Dans Google Maps, clic droit sur le lieu, puis clic sur les deux nombres pour les copier. Vide : le lieu est dans la liste, sans point sur la carte.</p>
+          <label class="field"><span>Lien Google Maps</span><input id="r-map" type="url" placeholder="https://"></label>
+          <label class="field"><span>Lien Instagram</span><input id="r-ig" type="url" placeholder="https://"></label>
+          <label class="field"><span>Description en français</span><textarea id="r-fr" rows="2" maxlength="600"></textarea></label>
+          <label class="field"><span>Description en anglais</span><textarea id="r-en" rows="2" maxlength="600"></textarea></label>
+          <label class="field"><span>Description en arabe</span><textarea id="r-ar" rows="2" maxlength="600" dir="rtl"></textarea></label>
+          <label class="check"><input type="checkbox" id="r-visible"> Visible sur le site</label>
+          <div class="row"><button class="btn" type="submit">Enregistrer</button></div>
+          <p class="okmsg" id="r-msg" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span data-t="foot">ALK Hospitality &amp; Development · Consulting &amp; signature catering</span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
+
+
+
+<script src="site.js?v=9"></script>
+<script src="cfg-text.js?v=9"></script>
+<script src="plan.js?v=9"></script>
+<script src="cookies.js?v=9"></script>
+<script type="module" src="admin.js?v=9"></script>
+</body>
+</html>
