@@ -4,7 +4,7 @@ let client = null, session = null, projects = [], cur = 0, viewer = null, mode =
 
 async function getViewer(){
   if (viewer !== null) return viewer;
-  try { const m = await import("./alk3d.js?v=13"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
+  try { const m = await import("./alk3d.js?v=14"); viewer = m.createViewer($("stage3d")); } catch (e) { viewer = false; $("noGl").hidden = false; $("views").hidden = true; }
   return viewer;
 }
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => { document.querySelectorAll("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); viewer && viewer.view(b.dataset.v); });
@@ -35,10 +35,10 @@ $("auth").addEventListener("submit", async e => {
   try {
     if (mode === "in") { const r = await client.auth.signInWithPassword({email, password}); if (r.error) return err("pass", d.eAuth); }
     else if (mode === "up") {
-      const r = await client.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:location.href.split("#")[0]}});
+      const r = await client.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:mailBack()}});
       if (r.error) return /registered|exists/i.test(r.error.message) ? (setMode("in"), err("email", d.eExists)) : err("pass", d.eSend);
       if (!r.data.session) $("authMsg").textContent = d.eConfirm;
-    } else if (mode === "reset") { await client.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); $("authMsg").textContent = d.resetSent; }
+    } else if (mode === "reset") { await client.auth.resetPasswordForEmail(email, {redirectTo:mailBack()}); $("authMsg").textContent = d.resetSent; }
     else { const r = await client.auth.updateUser({password}); if (r.error) return err("pass", d.eSend); recovering = false; $("authMsg").textContent = d.passSaved; show(); }
   } catch (x) { $("authMsg").textContent = d.eSend; }
   finally { btn.disabled = false; btn.textContent = lab; }
