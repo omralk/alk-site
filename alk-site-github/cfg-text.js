@@ -120,6 +120,8 @@ Object.assign(T.ar, {
   acLocal:"محفوظ في هذا المتصفح",
   loading:"جارٍ التحميل…"
 });
+/* where the e-mail links come back; the e-mail templates in Supabase read the language from this address */
+const mailBack = () => new URL("espace.html?lang=" + LANG, location.href).href;
 const money = v => new Intl.NumberFormat(LANG === "ar" ? "ar-EG" : LANG, {style:"currency", currency:"USD", maximumFractionDigits:0}).format(v);
 /* the Revolut link opens with the total already filled in (amount in cents) */
 function payLink(total){
