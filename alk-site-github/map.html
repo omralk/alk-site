@@ -6,27 +6,27 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a08">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Restaurants We Work With: Egypt and France | ALK Hospitality</title>
-<meta name="description" content="See on the map the restaurants and houses ALK Hospitality &amp; Development works with, in Greater Cairo and in the Paris area.">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<title>Restaurants We Work With: Egypt and France | Elkhaldy Hospitality</title>
+<meta name="description" content="See on the map the restaurants and houses Elkhaldy Hospitality works with, in Greater Cairo and in the Paris area.">
 <!-- the canonical address is set by site.js, because it depends on the language -->
-<link rel="alternate" hreflang="en" href="https://alk-hospitality.com/map.html">
-<link rel="alternate" hreflang="fr" href="https://alk-hospitality.com/map.html?lang=fr">
-<link rel="alternate" hreflang="ar" href="https://alk-hospitality.com/map.html?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://alk-hospitality.com/map.html">
+<link rel="alternate" hreflang="en" href="https://elk-hospitality.com/map.html">
+<link rel="alternate" hreflang="fr" href="https://elk-hospitality.com/map.html?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://elk-hospitality.com/map.html?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://elk-hospitality.com/map.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ALK Hospitality &amp; Development">
-<meta property="og:title" content="Restaurants We Work With: Egypt and France | ALK Hospitality">
-<meta property="og:description" content="See on the map the restaurants and houses ALK Hospitality &amp; Development works with, in Greater Cairo and in the Paris area.">
-<meta property="og:url" content="https://alk-hospitality.com/map.html">
-<meta property="og:image" content="https://alk-hospitality.com/img/share.jpg">
+<meta property="og:site_name" content="Elkhaldy Hospitality">
+<meta property="og:title" content="Restaurants We Work With: Egypt and France | Elkhaldy Hospitality">
+<meta property="og:description" content="See on the map the restaurants and houses Elkhaldy Hospitality works with, in Greater Cairo and in the Paris area.">
+<meta property="og:url" content="https://elk-hospitality.com/map.html">
+<meta property="og:image" content="https://elk-hospitality.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Raleway:wght@300;400;500&family=Cormorant+Garamond:wght@500&family=Jost:wght@400&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=13">
 <style>
 .intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-block:40px 24px}
 .intro h1{font-size:clamp(38px,4.4vw,58px);max-width:16ch}
@@ -37,10 +37,10 @@
 .legend button[aria-pressed=false] .m{opacity:.35}
 .legend b{font-weight:500;color:var(--quiet);font-variant-numeric:tabular-nums}
 .m{flex:none;display:inline-block;width:16px;height:16px;border-radius:50%}
-.m.done{background:var(--red);border:2px solid #f6ead2}
+.m.done{background:var(--red);border:2px solid #f2ebdf}
 .m.progress{border:3px solid var(--gold);background:radial-gradient(circle,var(--gold) 0 3px,transparent 3.5px)}
-.m.open{border:2px dashed var(--steel);background:rgba(216,195,160,.12)}
-.m.tbc{border:2px solid var(--quiet);background:#3b332a}
+.m.open{border:2px dashed var(--steel);background:rgba(201,169,110,.12)}
+.m.tbc{border:2px solid var(--quiet);background:#3a3737}
 .m.own{border-radius:2px;transform:rotate(45deg) scale(.82);background:#f2ebdf;border:2px solid #0c0a08;outline:1px solid #f2ebdf}
 .explore{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);border:1px solid var(--line);background:var(--panel)}
 .mapwrap{padding:18px;border-inline-end:1px solid var(--line)}
@@ -49,7 +49,7 @@
 .view[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
 .view:hover{color:var(--ink)}
 .cluster{position:absolute;z-index:3;transform:translate(-50%,-50%);min-height:44px;padding:0 14px 0 8px;display:flex;align-items:center;gap:8px;border:1px solid var(--red);background:rgba(12,10,8,.92);color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
-.cluster:hover{background:#2a2116}
+.cluster:hover{background:#2a2626}
 .cluster.mini{min-height:0;width:32px;height:32px;padding:0;justify-content:center;border:0;background:none}
 .cluster.mini .m{box-shadow:0 0 0 4px rgba(12,10,8,.6)}
 .cluster.mini:hover .m{transform:scale(1.3)}
@@ -58,13 +58,13 @@
 .pin.t b{left:50%;top:-6px;transform:translate(-50%,-100%)}
 .pin.b b{left:50%;top:auto;bottom:-6px;transform:translate(-50%,100%)}
 .list small.tbc{color:var(--red-ink)}
-.stage{position:relative;aspect-ratio:960/560;direction:ltr;overflow:hidden;background:#090807}
+.stage{position:relative;aspect-ratio:960/560;direction:ltr;overflow:hidden;background:#101010}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .stage svg:active{cursor:grabbing}
-#sphere{fill:#110f0c}
-.country{fill:#1b1713;stroke:#352e26;stroke-width:.6px;vector-effect:non-scaling-stroke}
-.country.has{fill:#29231d;stroke:#6e6456;stroke-width:1px}
-.river{fill:none;stroke:#8a7d6c;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85}
+#sphere{fill:#161616}
+.country{fill:#1f1e1e;stroke:#393636;stroke-width:.6px;vector-effect:non-scaling-stroke}
+.country.has{fill:#2d2a2a;stroke:#716c68;stroke-width:1px}
+.river{fill:none;stroke:#85807a;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85}
 .river.main{stroke-width:2px}.river.branch{stroke-width:1.3px}.river.lake{stroke-width:5px;opacity:.5}.river.ca.main{stroke-width:6px;opacity:.7}.river.ca.branch{stroke-width:3px;opacity:.7}
 .geo-l{position:absolute;transform:translate(-50%,-50%);font-size:11px;letter-spacing:.5px;color:var(--olive);white-space:nowrap;pointer-events:none;z-index:1}
 .zoombtns{margin-inline-start:auto;display:flex;gap:6px}
@@ -78,7 +78,7 @@
 .pin.own:hover .m,.pin.own[aria-pressed=true] .m{transform:rotate(45deg) scale(1.1)}
 .pin[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid var(--ink);animation:ring 2.4s cubic-bezier(.16,1,.3,1) infinite}
 .pin[hidden]{display:none}
-.pin::before,.cluster.mini::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1px solid var(--halo,#ada290);opacity:0;animation:halo 3.2s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
+.pin::before,.cluster.mini::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1px solid var(--halo,#aaa6a0);opacity:0;animation:halo 3.2s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
 .pin.done{--halo:var(--red)}.pin.progress{--halo:var(--gold)}.pin.open{--halo:var(--steel)}.pin.own{--halo:var(--ink)}
 .pin:nth-child(3n+2)::before{animation-delay:-1.1s}.pin:nth-child(3n)::before{animation-delay:-2.2s}
 .cluster.mini::before{width:20px;height:20px;margin:-10px 0 0 -10px;--halo:var(--red-ink)}
@@ -92,9 +92,9 @@
 .card-ph{margin:0 0 18px;aspect-ratio:16/10;overflow:hidden;background:var(--panel)}
 .card-ph img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.92) contrast(1.05)}
 .card .city{color:var(--muted);font-size:14px;margin:4px 0 0}
-.card .work{margin:14px 0 0;color:#e2d9c9}
+.card .work{margin:14px 0 0;color:#dedbd5}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags span{font-size:13px;padding:3px 9px;border:1px solid var(--line2);color:#d3c9b8}
+.tags span{font-size:13px;padding:3px 9px;border:1px solid var(--line2);color:#d8c3a0}
 .flag{display:inline-block;margin-top:12px;font-size:13px;color:var(--red-ink)}
 .list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line);overflow:auto;max-height:280px}
 .list button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:start;color:var(--muted);font-size:15px}
@@ -123,9 +123,7 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="index.html" aria-label="ALK Hospitality &amp; Development">
-      <svg viewBox="0 0 236 60" aria-hidden="true"><mask id="toqueCut"><rect x="10" y="0" width="28" height="34" fill="#fff"/><g fill="#000"><rect x="18" y="8.5" width="1.5" height="9.5" rx=".75"/><rect x="21.8" y="8" width="1.5" height="10.5" rx=".75"/><rect x="25.6" y="8" width="1.5" height="10.5" rx=".75"/><rect x="29.4" y="8.5" width="1.5" height="9.5" rx=".75"/></g></mask><g class="toque" fill="#c9a96e"><path mask="url(#toqueCut)" d="M14 24V7.6c0-2 1.4-3.3 3.3-3.4 4.5-.5 9-.5 13.4 0 1.9.1 3.3 1.4 3.3 3.4V24Z"/><rect x="14" y="26" width="20" height="4.2"/></g><g fill="#f2ebdf"><g class="kl"><g transform="translate(1 30) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g><g class="kr"><g transform="translate(47 30) scale(-1 1) rotate(30)"><path d="M2.6-2.6h8.6a2.6 2.6 0 0 1 0 5.2H2.6a2.6 2.6 0 0 1 0-5.2Z"/><path d="M14.2-2.3 39-2.9c6-.1 10.6 2.9 11.8 8.4-9.4 1.3-22.6-.1-36.6-3.1Z"/></g></g></g><g class="wm"><text x="60" y="33" fill="#f2ebdf" font-family="Cormorant Garamond,Georgia,serif" font-size="34" font-weight="600" letter-spacing="6">ALK</text><text x="61.5" y="47.5" fill="#c9a96e" font-family="Jost,Avenir Next,Segoe UI,sans-serif" font-size="7" font-weight="500" letter-spacing="2.2">HOSPITALITY &amp; DEVELOPMENT</text></g></svg>
-    </a>
+    <a class="logo" href="index.html" aria-label="Elkhaldy Hospitality"><img src="img/elk.png" width="720" height="188" alt=""><img class="rest" src="img/haldy.png" width="720" height="188" alt=""><span>HOSPITALITY</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span data-t="menu">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
     <div class="menu" id="menu">
       <nav aria-label="Main"><a href="index.html" data-t="navHome">Home</a><a href="map.html" aria-current="page" data-t="navMap">Our map</a><a href="espace.html" data-t="navClient">Client area</a></nav>
@@ -168,13 +166,18 @@
   </section>
 </main>
 
-<footer><div class="wrap"><span data-t="foot">ALK Hospitality &amp; Development · Consulting &amp; signature catering</span><span><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a> · <a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a> · <a href="https://www.instagram.com/chef_alk/">@chef_alk</a> · © 2026</span></div></footer>
+<footer><div class="wrap foot">
+  <div class="logo"><img src="img/elk.png" width="720" height="188" alt="Elkhaldy" loading="lazy"><img class="rest" src="img/haldy.png" width="720" height="188" alt="" loading="lazy"><span>HOSPITALITY</span></div>
+  <p><b data-t="cities2">Paris / Cairo</b><a href="mailto:chefelkhaldy@gmail.com">chefelkhaldy@gmail.com</a><a href="tel:+201002021110" dir="ltr">+20 100 202 1110</a><a href="tel:+33768328855" dir="ltr">+33 7 68 32 88 55</a><a href="tel:+33666082046" dir="ltr">+33 6 66 08 20 46</a></p>
+  <p><b>Instagram</b><a href="https://www.instagram.com/mohammad_elkhaldy/">@mohammad_elkhaldy</a><a href="https://www.instagram.com/elkhaldy_hospitality/">@elkhaldy_hospitality</a><a href="https://www.instagram.com/chef_alk/">@chef_alk</a></p>
+  <span class="legal"><span data-t="foot">Elkhaldy Hospitality · Concept creation, culinary consulting, operations</span><span>© 2026</span></span>
+</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="site.js?v=9"></script>
-<script src="cfg-text.js?v=9"></script>
-<script src="cookies.js?v=9"></script>
-<script src="map.js?v=9"></script>
+<script src="site.js?v=13"></script>
+<script src="cfg-text.js?v=13"></script>
+<script src="cookies.js?v=13"></script>
+<script src="map.js?v=13"></script>
 </body>
 </html>
